@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/menu.css" />
-    <link rel="stylesheet" href="css/main-homepage.css" />
+    <link rel="stylesheet" href="css/mainn.css" />
     <link rel="stylesheet" href="css/index.css" />
     <script defer src="js/menu.js"></script>
 </head>
@@ -99,11 +99,15 @@
             <div class="container hero__container">
                 <div class="hero__content">
                     <h1 class="hero__title">Career Management Services</h1>
-                    <p class="hero__subtitle">CMS supports students and alumni in their career development while
-                        connecting employers with emerging talent.</p>
+                    <p class="hero__subtitle">
+                        The Career Management Services at AUB’s Olayan School of Business connects students and alumni
+                        with opportunities to grow, develop, and advance their careers. Through personalized career
+                        guidance, professional development workshops, mentorship, and industry connections, CMS helps
+                        bridge the gap between education and the professional world while connecting employers with
+                        emerging talent.
+                    </p>
                     <div class="cluster">
                         <a class="btn btn-primary" href="#who-we-serve">Explore our services</a>
-                        <a class="btn btn-outline" href="#stories">Student stories</a>
                     </div>
                 </div>
 
@@ -125,12 +129,11 @@
                 </aside>
             </div>
         </section>
-
         <!-- ================= Get to Know CMS ================= -->
         <section class="section" id="cms-info">
             <div class="container layout-split layout-split--center">
 
-                <!-- Visual: two photos + a context badge -->
+                <!-- Visual: two photos, main photo and overlapping accent photo -->
                 <div class="about__visual">
                     <figure class="about__photo about__photo--main">
                         <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80"
@@ -142,119 +145,217 @@
                             alt="A career workshop in progress with participants discussing ideas" width="600"
                             height="600" loading="lazy">
                     </figure>
-                    <div class="about__badge">
-                        <span>Part of the Suliman S. Olayan School of Business</span>
-                    </div>
                 </div>
 
-                <!-- Copy -->
+                <!-- Copy and Service Cards -->
                 <div class="about__content">
                     <h2>Get to Know CMS</h2>
-                    <p class="about__lead">Career Management Services (CMS), part of the Suliman S. Olayan School of
-                        Business, supports students and alumni in navigating their career journeys and preparing for
-                        professional success.</p>
+                    <p class="about__lead">
+                        At CMS, we connect ambition with opportunity. From career planning to professional development,
+                        we equip students and alumni with the skills, guidance, and industry connections to navigate the
+                        job market, unlock opportunities, and advance their careers.
+                    </p>
 
-                    <ul class="service-list" aria-label="What CMS offers">
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="12" cy="12" r="10" />
-                                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-                            </svg>
-                            Personalized career guidance
+                    <h3 class="about__subheading">How We Support You</h3>
+
+                    <ul class="service-grid" aria-label="What CMS offers">
+                        <!-- 1. Personalized Career Guidance -->
+                        <li class="surface-card service-card">
+                            <span class="service-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                                </svg>
+                            </span>
+                            <h3 class="service-card__title">Personalized Career Guidance</h3>
+                            <p class="service-card__desc">Explore career paths, set goals, and plan your next move.</p>
                         </li>
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                                <polyline points="14 2 14 8 20 8" />
-                                <line x1="16" y1="13" x2="8" y2="13" />
-                                <line x1="16" y1="17" x2="8" y2="17" />
-                            </svg>
-                            CV and interview preparation
+
+                        <!-- 2. CV & Interview Preparation -->
+                        <li class="surface-card service-card">
+                            <span class="service-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                    <line x1="16" y1="13" x2="8" y2="13" />
+                                    <line x1="16" y1="17" x2="8" y2="17" />
+                                </svg>
+                            </span>
+                            <h3 class="service-card__title">CV &amp; Interview Preparation</h3>
+                            <p class="service-card__desc">Sharpen your CV and interview skills to stand out.</p>
                         </li>
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="2" y="7" width="20" height="14" rx="2" />
-                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                            </svg>
-                            Internship and employment opportunities
+
+                        <!-- 3. Internship & Employment Opportunities -->
+                        <li class="surface-card service-card">
+                            <span class="service-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="7" width="20" height="14" rx="2" />
+                                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                                </svg>
+                            </span>
+                            <h3 class="service-card__title">Internship &amp; Employment Opportunities</h3>
+                            <p class="service-card__desc">Discover roles and connect with potential employers.</p>
                         </li>
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M9 18h6" />
-                                <path d="M10 22h4" />
-                                <path
-                                    d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z" />
-                            </svg>
-                            Professional development workshops
+
+                        <!-- 4. Professional Development Workshops -->
+                        <li class="surface-card service-card">
+                            <span class="service-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 18h6" />
+                                    <path d="M10 22h4" />
+                                    <path
+                                        d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z" />
+                                </svg>
+                            </span>
+                            <h3 class="service-card__title">Professional Development Workshops</h3>
+                            <p class="service-card__desc">Build practical skills and gain industry insights.</p>
                         </li>
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                                <circle cx="9" cy="7" r="4" />
-                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                            </svg>
-                            Networking events
+
+                        <!-- 5. Networking & Industry Events -->
+                        <li class="surface-card service-card">
+                            <span class="service-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg>
+                            </span>
+                            <h3 class="service-card__title">Networking &amp; Industry Events</h3>
+                            <p class="service-card__desc">Meet employers, alumni, and industry professionals.</p>
+                        </li>
+
+                        <!-- 6. Mentorship Opportunities -->
+                        <li class="surface-card service-card">
+                            <span class="service-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                    <path d="M22 11h-4l-1 2h-2" />
+                                </svg>
+                            </span>
+                            <h3 class="service-card__title">Mentorship Opportunities</h3>
+                            <p class="service-card__desc">Learn from experienced professionals and grow with confidence.
+                            </p>
                         </li>
                     </ul>
+                </div>
+            </div>
 
-                    <p>CMS equips students and alumni with the tools, skills, and connections to advance their
-                        careers. CMS also works closely with employers and industry partners to bridge the gap between
-                        academic learning and the professional world.</p>
+            <!-- Bottom Banner: Connecting Talent with Industry -->
+            <div class="container mt-16">
+                <div class="industry-banner">
+                    <div class="industry-banner__content">
+                        <h3 class="industry-banner__title">Bridging Talent and Industry</h3>
+                        <p class="industry-banner__desc">We partner with employers and industry leaders to connect
+                            organizations with OSB talent, creating opportunities for recruitment, collaboration, and
+                            professional growth.
+                        </p>
+                    </div>
+                    <div class="industry-banner__action">
+                        <a href="#" class="btn-text-link">Partner with CMS &rarr;</a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= Make Your Next Career Move ================= -->
-        <section class="section section--muted" id="who-we-are">
+        <!-- ================= Supporting You at Every Stage ================= -->
+        <section class="section section--muted" id="career-stages">
             <div class="container layout-split">
 
-                <div class="career__intro">
-                    <h2>Make your next career move with confidence.</h2>
-                    <p>In an increasingly competitive career environment, CMS provides the guidance, resources and
-                        opportunities to help you build your skills, navigate career challenges and take confident
-                        steps toward your professional goals.</p>
-                    <p class="career__statement">We support students and alumni in their career development while
-                        connecting employers with emerging talent.</p>
+                <!-- Left Column: Heading & Intro -->
+                <div class="stages-intro">
+                    <h2>Supporting You at Every Stage of Your Career</h2>
+                    <p class="stages-intro__desc">
+                        Your career journey doesn’t follow a single path, and neither should your career support.
+                        Whether you’re exploring your options, preparing to enter the job market, or looking to take
+                        your next professional step, CMS provides the guidance, resources, and connections to help you
+                        move forward.
+                    </p>
                 </div>
 
-                <ol class="numbered-list">
-                    <li>
-                        <div>
-                            <h3>Prepare</h3>
-                            <p>Prepare students for a competitive and changing job market.</p>
+                <!-- Right Column: Vertical Stages List -->
+                <ul class="stages-list">
+                    <!-- Stage 1: Prepare -->
+                    <li class="stage-item">
+                        <div class="stage-item__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                            </svg>
+                        </div>
+                        <div class="stage-item__content">
+                            <span class="stage-item__label">Prepare</span>
+                            <h3 class="stage-item__title">Build a strong foundation.</h3>
+                            <p class="stage-item__desc">Gain the tools and confidence to navigate the job market,
+                                approach recruitment, and prepare for professional opportunities.</p>
                         </div>
                     </li>
-                    <li>
-                        <div>
-                            <h3>Develop</h3>
-                            <p>Develop career skills, confidence and workplace readiness.</p>
+
+                    <!-- Stage 2: Develop -->
+                    <li class="stage-item">
+                        <div class="stage-item__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                            </svg>
+                        </div>
+                        <div class="stage-item__content">
+                            <span class="stage-item__label">Develop</span>
+                            <h3 class="stage-item__title">Build skills that make a difference.</h3>
+                            <p class="stage-item__desc">Strengthen essential professional skills, develop workplace
+                                readiness, and gain practical insights into today’s evolving industries.</p>
                         </div>
                     </li>
-                    <li>
-                        <div>
-                            <h3>Connect</h3>
-                            <p>Connect students and alumni with jobs, internships and career opportunities.</p>
+
+                    <!-- Stage 3: Connect -->
+                    <li class="stage-item">
+                        <div class="stage-item__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="18" cy="5" r="3" />
+                                <circle cx="6" cy="12" r="3" />
+                                <circle cx="18" cy="19" r="3" />
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                            </svg>
+                        </div>
+                        <div class="stage-item__content">
+                            <span class="stage-item__label">Connect</span>
+                            <h3 class="stage-item__title">Turn connections into opportunities.</h3>
+                            <p class="stage-item__desc">Engage with employers, alumni, and industry professionals while
+                                exploring internships, employment opportunities, and professional networks.</p>
                         </div>
                     </li>
-                    <li>
-                        <div>
-                            <h3>Support</h3>
-                            <p>Support alumni through career transitions and professional growth.</p>
+
+                    <!-- Stage 4: Advance -->
+                    <li class="stage-item">
+                        <div class="stage-item__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 3 21 3 21 9" />
+                                <polyline points="9 21 3 21 3 15" />
+                                <line x1="21" y1="3" x2="14" y2="10" />
+                                <line x1="3" y1="21" x2="10" y2="14" />
+                            </svg>
+                        </div>
+                        <div class="stage-item__content">
+                            <span class="stage-item__label">Advance</span>
+                            <h3 class="stage-item__title">Grow beyond your first career move.</h3>
+                            <p class="stage-item__desc">Access guidance and resources to navigate career transitions,
+                                explore new directions, and continue your professional growth.</p>
                         </div>
                     </li>
-                    <li>
-                        <div>
-                            <h3>Partner</h3>
-                            <p>Partner with employers to reach talented students and graduates.</p>
-                        </div>
-                    </li>
-                </ol>
+                </ul>
+
             </div>
         </section>
 
@@ -267,7 +368,7 @@
                 </div>
 
                 <div class="content-grid content-grid--4">
-                    <a class="audience-card" href="students.html">
+                    <a class="surface-card audience-card" href="students.html">
                         <div class="audience-card__media">
                             <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80"
                                 alt="Students walking together on campus" width="800" height="533" loading="lazy">
@@ -276,11 +377,12 @@
                             <h3 class="audience-card__title">I'm a Student</h3>
                             <p class="audience-card__text">Take the next step toward your career goals. Whether
                                 exploring options or preparing for internships, access the support you need.</p>
-                            <span class="cta-link">Explore Student Services <span aria-hidden="true">&rarr;</span></span>
+                            <span class="cta-link">Explore Student Services <span
+                                    aria-hidden="true">&rarr;</span></span>
                         </div>
                     </a>
 
-                    <a class="audience-card" href="alumni.html">
+                    <a class="surface-card audience-card" href="alumni.html">
                         <div class="audience-card__media">
                             <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80"
                                 alt="Portrait of a confident professional" width="800" height="533" loading="lazy">
@@ -293,7 +395,7 @@
                         </div>
                     </a>
 
-                    <a class="audience-card" href="employers.html">
+                    <a class="surface-card audience-card" href="employers.html">
                         <div class="audience-card__media">
                             <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80"
                                 alt="Employers meeting with a team around a table" width="800" height="533"
@@ -303,11 +405,12 @@
                             <h3 class="audience-card__title">I'm an Employer</h3>
                             <p class="audience-card__text">Discover and recruit OSB talent to meet your organization's
                                 needs and strengthen your presence on campus.</p>
-                            <span class="cta-link">Explore Employer Services <span aria-hidden="true">&rarr;</span></span>
+                            <span class="cta-link">Explore Employer Services <span
+                                    aria-hidden="true">&rarr;</span></span>
                         </div>
                     </a>
 
-                    <a class="audience-card" href="partners.html">
+                    <a class="surface-card audience-card" href="partners.html">
                         <div class="audience-card__media">
                             <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80"
                                 alt="Partners shaking hands after a meeting" width="800" height="533" loading="lazy">
@@ -323,8 +426,77 @@
             </div>
         </section>
 
+        <!-- ================= Explore Our Resources ================= -->
+        <section class="section section--muted" id="career-resources">
+            <div class="container">
+
+                <!-- Section Header -->
+                <div class="resources-header">
+                    <h2 class="resources-header__title">Explore Our Resources</h2>
+                    <p class="resources-header__desc">
+                        Access tools, guides, and resources designed to help you prepare for your career, from CVs and
+                        interviews to job searching and professional development.
+                    </p>
+                </div>
+
+                <!-- Top Row: Main Resource Cards -->
+                <div class="content-grid content-grid--3 resources-grid">
+
+                    <!-- Card 1: CV & Resume -->
+                    <article class="surface-card resource-card">
+                        <div class="resource-card__image">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
+                                alt="A professional working on a laptop" loading="lazy" width="800" height="500">
+                        </div>
+                        <div class="resource-card__body">
+                            <span class="resource-card__category">CV & RESUME</span>
+                            <h3 class="resource-card__title">CV & Resume Resources</h3>
+                            <p class="resource-card__desc">Make a strong first impression with a well-structured CV.
+                                Explore practical tips and templates to effectively showcase your skills, experience,
+                                and achievements.</p>
+                            <a href="#" class="btn-text-link">Explore CV Resources &rarr;</a>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Interview Preparation -->
+                    <article class="surface-card resource-card">
+                        <div class="resource-card__image">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80"
+                                alt="A team collaborating in a meeting" loading="lazy" width="800" height="500">
+                        </div>
+                        <div class="resource-card__body">
+                            <span class="resource-card__category">INTERVIEWS</span>
+                            <h3 class="resource-card__title">Interview Preparation</h3>
+                            <p class="resource-card__desc">Prepare for interviews, communicate your strengths, and
+                                approach each conversation with confidence.</p>
+                            <a href="#" class="btn-text-link">Explore Interview Guides &rarr;</a>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: LinkedIn & Professional Presence -->
+                    <article class="surface-card resource-card">
+                        <div class="resource-card__image">
+                            <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=800&q=80"
+                                alt="A tidy workspace with a laptop and notebook" loading="lazy" width="800"
+                                height="500">
+                        </div>
+                        <div class="resource-card__body">
+                            <span class="resource-card__category">PROFESSIONAL PRESENCE</span>
+                            <h3 class="resource-card__title">LinkedIn & Professional Presence</h3>
+                            <p class="resource-card__desc">Build a professional online presence that gets noticed.
+                                Discover tips to optimize your LinkedIn profile, highlight your experience, and expand
+                                your professional network.</p>
+                            <a href="#" class="btn-text-link">Explore LinkedIn Resources &rarr;</a>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
         <!-- ================= Student Stories ================= -->
-        <section class="section section--muted" id="stories">
+        <section class="section" id="stories">
             <div class="container">
                 <div class="section-header">
                     <h2>Student Stories</h2>
@@ -336,14 +508,11 @@
                     <figure class="surface-card story-card">
                         <blockquote class="story-card__quote">
                             <p>"OSB has played a major role in shaping the start of my professional journey. With the
-                                support of my professors and OSB’s Career Management Services, which consistently
-                                shared opportunities and were always available to guide students, I gradually learned
-                                how to build my profile, explore different career paths, and discover my interest in
+                                support of my professors and OSB’s Career Management Services, which consistently shared
+                                opportunities and were always available to guide students, I gradually learned how to
+                                build my profile, explore different career paths, and discover my interest in
                                 consulting. These experiences pushed me to get involved in more extracurricular
-                                activities and gave me a strong foundation going into my internship at PwC Middle East.
-                                My time at PwC then introduced me to assurance and gave me the chance to experience a
-                                different industry firsthand. Looking back, both AUB and PwC have played a big role in
-                                helping me understand my interests and shape the direction I want my career to take."
+                                activities and gave me a strong foundation going into my internship at PwC Middle East."
                             </p>
                         </blockquote>
                         <figcaption class="story-card__author">

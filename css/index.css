@@ -1,15 +1,81 @@
 /* ==========================================================================
    index.css — styles that only the home page uses
-   Depends on css/main.css (tokens + shared components)
+   Depends on css/mainn.css for tokens, reset, layout primitives and shared
+   components (.section, .container, .layout-split, .content-grid, .surface-card,
+   .btn, .btn-text-link, .cta-section, .mt-16, ...). Nothing here redefines them.
+
+   Contents
+   1. Shared patterns (grouped to avoid repeating declarations)
+   2. Hero
+   3. Get to Know CMS (about, service cards, industry banner)
+   4. Supporting You at Every Stage
+   5. How Can CMS Help You? (audience cards)
+   6. Explore Our Resources
+   7. Student stories
+   8. Responsive
    ========================================================================== */
 
-/* 1. Hero
+/* 1. Shared patterns
+   -------------------------------------------------------------------------- */
+
+/* Small uppercase labels (eyebrow / category / stage label) */
+.resource-card__category,
+.stage-item__label {
+    color: var(--color-primary);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Muted body copy */
+.about__lead,
+.service-card__desc,
+.stages-intro__desc,
+.stage-item__desc,
+.audience-card__text,
+.resources-header__desc,
+.resource-card__desc {
+    color: var(--color-text-muted);
+}
+
+/* Intro paragraphs that sit under a section heading */
+.about__lead,
+.stages-intro__desc,
+.resources-header__desc {
+    font-size: 1.1rem;
+}
+
+/* Strong dark headings inside cards / banners */
+.about__subheading,
+.service-card__title,
+.industry-banner__title,
+.resource-card__title {
+    color: var(--color-black);
+    font-weight: 700;
+}
+
+/* Reset lists used as layout containers */
+.service-grid,
+.stages-list {
+    padding: 0;
+    list-style: none;
+}
+
+/* Icons that fill their wrapper */
+.service-card__icon svg,
+.stage-item__icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* 2. Hero
    -------------------------------------------------------------------------- */
 .hero {
     position: relative;
     display: grid;
     align-items: center;
-    min-height: max(560px, calc(82vh - var(--header-offset)));
+    /* min-height only: a fixed height would clip the stacked content on phones */
+    min-height: max(560px, calc(100vh - var(--header-offset)));
     padding-block: clamp(3.5rem, 6vw, 5.5rem);
     overflow: hidden;
     color: var(--color-white);
@@ -28,7 +94,7 @@
     object-fit: cover;
 }
 
-/* Dark overlay with a faint brand tint toward the panel side */
+/* Dark overlay so the text stays readable over the photo */
 .hero__media::after {
     content: "";
     position: absolute;
@@ -36,8 +102,7 @@
     background: rgba(0, 0, 0, 0.6);
 }
 
-/* .container supplies the width + centering; do NOT set width here.
-   (A previous `width: 100%` overrode the container's max-width.) */
+/* .container supplies the width + centering; do NOT set width here. */
 .hero__container {
     position: relative;
     z-index: 1;
@@ -52,20 +117,17 @@
 }
 
 .hero__title {
-    margin: 0 0 1.25rem;
+    margin-bottom: 1.25rem;
     font-family: var(--font-display);
     font-size: clamp(2.4rem, 4.2vw, 3.5rem);
     font-weight: 700;
-    line-height: 1.15;
     letter-spacing: -0.02em;
 }
 
 .hero__subtitle {
-    margin: 0 0 2rem;
-    max-width: 54ch;
+    margin-bottom: 2rem;
     color: rgba(255, 255, 255, 0.88);
     font-size: 1.1rem;
-    line-height: 1.6;
 }
 
 /* Rankings glass panel */
@@ -75,7 +137,7 @@
     flex-direction: column;
     gap: 1.25rem;
     width: 100%;
-    max-width: 340px;
+    max-width: 500px;
     padding: 1.75rem;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.14);
@@ -97,27 +159,25 @@
 
 .hero-rankings__number {
     flex-shrink: 0;
-    min-width: 3.4rem;
+    min-width: 4rem;
+    margin: auto;
     font-family: var(--font-display);
     font-size: 2.4rem;
     font-weight: 800;
-    line-height: 1;
     letter-spacing: -0.03em;
 }
 
 .hero-rankings__text h3 {
-    margin: 0 0 0.25rem;
-    font-size: 0.92rem;
+    margin-bottom: 0.25rem;
     font-weight: 600;
-    line-height: 1.35;
 }
 
 .hero-rankings__text p {
-    font-size: 0.8rem;
     color: rgba(255, 255, 255, 0.68);
 }
 
-/* The page's single orchestrated motion: hero content settles in once */
+/* The page's single orchestrated motion: hero content settles in once.
+   (Reduced-motion users are handled globally in mainn.css.) */
 @keyframes hero-rise {
     from {
         opacity: 0;
@@ -149,19 +209,28 @@
     animation-delay: 0.3s;
 }
 
-/* 2. Get to Know CMS
+/* 3. Get to Know CMS
    -------------------------------------------------------------------------- */
+.about__content {
+    display: flex;
+    flex-direction: column;
+}
+
+.about__subheading {
+    margin-block: 1.5rem;
+    font-size: 1.5rem;
+}
+
+/* Overlapping photos */
 .about__visual {
     position: relative;
-    padding: 0 2.5rem 3rem 0;
+    min-height: 500px;
 }
 
 .about__photo {
-    position: relative;
-    z-index: 1;
     overflow: hidden;
     border-radius: var(--radius-lg);
-    background: var(--color-surface-muted);
+    box-shadow: var(--shadow-lift);
 }
 
 .about__photo img {
@@ -171,123 +240,152 @@
 }
 
 .about__photo--main {
-    aspect-ratio: 4 / 4.4;
-    box-shadow: var(--shadow-lift);
+    width: 75%;
+    height: 100%;
+    max-height: 600px;
+    aspect-ratio: 4 / 5;
 }
 
 .about__photo--accent {
     position: absolute;
     right: 0;
-    bottom: 0;
-    width: 46%;
-    aspect-ratio: 1;
-    border: 6px solid var(--color-white);
-    box-shadow: var(--shadow-lift);
+    bottom: -5%;
+    width: 55%;
+    aspect-ratio: 1 / 1;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
 }
 
-.about__badge {
-    position: absolute;
-    z-index: 2;
-    left: 0;
-    bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    max-width: 17rem;
-    padding: 0.85rem 1.1rem;
-    background: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-lift);
-    font-size: 0.85rem;
-    font-weight: 600;
-    line-height: 1.35;
-}
-
-.about__badge svg {
-    flex-shrink: 0;
-    width: 2.25rem;
-    height: 2.25rem;
-    padding: 0.5rem;
-    border-radius: 50%;
-    background: var(--color-primary-tint);
-    color: var(--color-primary);
-}
-
-.about__content .about__lead {
-    font-size: 1.15rem;
-    color: var(--color-ink);
-}
-
-.service-list {
+/* Service cards (2 columns). Base look comes from .surface-card in mainn.css */
+.service-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-    margin-block: 1.75rem 2rem;
-    padding: 0;
-    list-style: none;
+    gap: 1.25rem;
 }
 
-.service-list li {
+.service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+    transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.service-card:hover {
+    border-color: var(--color-primary-line);
+    box-shadow: 0 4px 12px rgba(132, 1, 50, 0.05);
+}
+
+.service-card__icon {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem 0.9rem;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    font-size: 0.93rem;
-    font-weight: 500;
-    line-height: 1.35;
-    transition: border-color var(--transition-fast), background-color var(--transition-fast);
-}
-
-.service-list li:hover {
-    box-shadow: var(--shadow-lift);
-}
-
-.service-list svg {
-    flex-shrink: 0;
-    width: 2rem;
-    height: 2rem;
-    padding: 0.4rem;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-bottom: 1rem;
     color: var(--color-primary);
 }
 
-/* 3. Career move (numbered pillars)
+.service-card__icon svg {
+    stroke-width: 1.75;
+}
+
+.service-card__title {
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+}
+
+.service-card__desc {
+    font-size: 0.85rem;
+}
+
+/* Bottom banner: "Bridging Talent and Industry" */
+.industry-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem 2rem;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-md);
+}
+
+.industry-banner__title {
+    margin-bottom: 0.25rem;
+    font-size: 1.5rem;
+}
+
+.industry-banner__desc {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+/* 4. Supporting You at Every Stage
    -------------------------------------------------------------------------- */
-.career__intro {
+.stages-intro {
     position: sticky;
-    top: calc(var(--header-offset) + 1.5rem);
+    top: calc(var(--header-offset) + 2.5rem);
+    padding-right: 2rem;
 }
 
-.career__intro h2 {
-    max-width: 18ch;
-    margin-bottom: 1.25rem;
-    font-size: clamp(2rem, 3.6vw, 2.9rem);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+.stages-list {
+    display: flex;
+    flex-direction: column;
 }
 
-/* the sentence requested beneath the paragraph */
-.career__intro .career__statement {
-    margin-top: 1.5rem;
-    padding-left: 1.1rem;
-    border-left: 3px solid var(--color-primary);
+.stage-item {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.stage-item:first-child {
+    padding-top: 0;
+}
+
+.stage-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.stage-item__icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: auto;
+    color: var(--color-primary);
+}
+
+.stage-item__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.stage-item__label {
+    margin-bottom: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.stage-item__title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
     color: var(--color-ink);
-    font-size: 1.1rem;
-    font-weight: 500;
-    line-height: 1.6;
 }
 
-/* 4. Audience cards
+.stage-item__desc {
+    font-size: 1rem;
+}
+
+/* 5. How Can CMS Help You? (audience cards)
    -------------------------------------------------------------------------- */
 .audience-card {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
     transition: border-color var(--transition-fast), transform var(--transition-base),
         box-shadow var(--transition-base);
 }
@@ -332,9 +430,7 @@
 .audience-card__text {
     flex: 1;
     margin-bottom: 1.25rem;
-    color: var(--color-text-muted);
     font-size: 0.9rem;
-    line-height: 1.55;
 }
 
 .cta-link {
@@ -352,7 +448,80 @@
     transform: translateX(4px);
 }
 
-/* 5. Student stories
+/* 6. Explore Our Resources
+   Grid columns and responsive collapse come from .content-grid--3 (mainn.css);
+   only this section's gap and spacing are set here.
+   -------------------------------------------------------------------------- */
+.resources-header {
+    max-width: 760px;
+    margin-bottom: 3rem;
+}
+
+.resources-grid {
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.resource-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: box-shadow var(--transition-fast);
+}
+
+.resource-card:hover {
+    box-shadow: var(--shadow-lift);
+}
+
+.resource-card__image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: var(--color-surface-muted);
+}
+
+.resource-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.resource-card:hover .resource-card__image img {
+    transform: scale(1.03);
+}
+
+.resource-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.5rem;
+}
+
+.resource-card__category {
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.resource-card__title {
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+}
+
+.resource-card__desc {
+    flex: 1;
+    /* pushes the link to the bottom of the card */
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.resource-card .btn-text-link {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+/* 7. Student stories
+   Base look comes from .surface-card in mainn.css
    -------------------------------------------------------------------------- */
 .story-card {
     position: relative;
@@ -366,11 +535,10 @@
 .story-card::before {
     content: "\201C";
     position: absolute;
-    top: 0;
-    right: 1.25rem;
+    top: -1rem;
+    left: 1.5rem;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 8rem;
-    line-height: 1;
+    font-size: 7rem;
     color: var(--color-primary);
     opacity: 0.1;
     pointer-events: none;
@@ -380,7 +548,6 @@
     position: relative;
     color: var(--color-text-muted);
     font-size: 1.02rem;
-    line-height: 1.75;
 }
 
 .story-card__author {
@@ -408,7 +575,6 @@
 .story-card__name {
     font-size: 1.05rem;
     font-weight: 700;
-    line-height: 1.2;
 }
 
 .story-card__role {
@@ -417,7 +583,8 @@
     font-weight: 600;
 }
 
-/* 6. Responsive
+/* 8. Responsive
+   Breakpoints match mainn.css (1024 / 640). One block per breakpoint.
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
     .hero__container {
@@ -425,50 +592,77 @@
         align-items: flex-start;
     }
 
-    .hero-rankings {
-        max-width: 100%;
-    }
-
-    .career__intro {
-        position: static;
-    }
-
+    /* Overlapping photos become a side-by-side row */
     .about__visual {
+        display: flex;
+        gap: 1rem;
+        min-height: auto;
         max-width: 34rem;
+    }
+
+    .about__photo--main {
+        width: 60%;
+        max-height: 400px;
+    }
+
+    .about__photo--accent {
+        position: static;
+        width: 40%;
+    }
+
+    .industry-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+        padding: 1.5rem;
+    }
+
+    .stages-intro {
+        position: static;
+        padding-right: 0;
+        margin-bottom: 2rem;
+    }
+
+    .stages-list {
+        margin-top: 0;
     }
 }
 
 @media (max-width: 640px) {
-    .service-list {
-        grid-template-columns: minmax(0, 1fr);
+    .service-grid {
+        grid-template-columns: 1fr;
     }
 
     .about__visual {
-        padding-right: 1rem;
+        flex-direction: column;
     }
 
-    .about__badge {
-        position: static;
-        margin: 1rem 0 0 1.25rem;
-        max-width: 260px;
-    }
-
+    .about__photo--main,
     .about__photo--accent {
-        width: 40%;
-        bottom: 4.5rem;
+        width: 100%;
+        max-height: 350px;
+    }
+
+    .industry-banner__title {
+        font-size: 1.25rem;
+    }
+
+    .stage-item {
+        grid-template-columns: 2.5rem 1fr;
+        gap: 1rem;
+        padding: 1.5rem 0;
+    }
+
+    .stage-item__icon {
+        width: 1.75rem;
+        height: 1.75rem;
+    }
+
+    .stage-item__title {
+        font-size: 1.2rem;
     }
 
     .story-card {
         padding: 3.5rem 1.4rem;
-    }
-}
-
-@media (max-width: 420px) {
-    .about__badge {
-        margin-top: 3rem;
-    }
-
-    .about__photo--accent {
-        bottom: 7.5rem;
     }
 }

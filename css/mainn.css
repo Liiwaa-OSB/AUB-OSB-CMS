@@ -67,7 +67,7 @@ body {
     background: var(--color-white);
     color: var(--color-ink);
     font-family: var(--font-body);
-    line-height: 1.6;
+    line-height: 1.35;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -172,6 +172,11 @@ a {
     justify-content: center;
 }
 
+/* Spacing utility */
+.mt-16 {
+    margin-top: 4rem;
+}
+
 /* 4. Typography
    -------------------------------------------------------------------------- */
 h2,
@@ -179,7 +184,6 @@ h2,
     font-family: var(--font-display);
     font-size: clamp(1.8rem, 3vw, 2.3rem);
     font-weight: 700;
-    line-height: 1.25;
     letter-spacing: -0.01em;
     color: var(--color-ink);
     margin-bottom: 0.75rem;
@@ -198,13 +202,12 @@ h2,
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.75rem 1.6rem;
+    padding: 1rem 2rem;
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
     font-family: inherit;
-    font-size: 0.95rem;
+    font-size: 1.1rem;  
     font-weight: 600;
-    line-height: 1.4;
     cursor: pointer;
     transition: background-color var(--transition-fast), color var(--transition-fast),
         border-color var(--transition-fast), transform var(--transition-fast);
@@ -247,6 +250,33 @@ h2,
     color: var(--color-white);
 }
 
+/* Underlined text link with arrow, used for inline calls to action */
+.btn-text-link {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 2px;
+    color: var(--color-primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.btn-text-link::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-primary);
+    transform-origin: right;
+    transition: transform var(--transition-fast);
+}
+
+.btn-text-link:hover::after {
+    transform: scaleX(0.8);
+}
+
 /* Cards & surfaces */
 .surface-card {
     background: var(--color-white);
@@ -279,7 +309,6 @@ h2,
     font-family: var(--font-display);
     font-size: 2.25rem;
     font-weight: 700;
-    line-height: 1;
     color: var(--color-primary);
     padding-top: 0.2rem;
     transition: transform var(--transition-base);
@@ -297,14 +326,12 @@ h2,
     margin-bottom: 0.4rem;
     font-size: 1.3rem;
     font-weight: 700;
-    line-height: 1.3;
     color: var(--color-black);
 }
 
 .numbered-list p {
     color: var(--color-text-muted);
     font-size: 1rem;
-    line-height: 1.65;
 }
 
 /* Closing call-to-action band */
