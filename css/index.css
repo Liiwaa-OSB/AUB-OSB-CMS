@@ -300,10 +300,10 @@
 
 /* Bottom banner: "Bridging Talent and Industry" */
 .industry-banner {
-    display: flex;
+    /* display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 2rem;
+    gap: 2rem; */
     padding: 1.5rem 2rem;
     border: 1px solid var(--color-primary);
     border-radius: var(--radius-md);
@@ -317,6 +317,10 @@
 .industry-banner__desc {
     color: var(--color-text-muted);
     font-size: 0.95rem;
+}
+
+.industry-banner__action {
+    margin-top: 1rem;
 }
 
 /* 4. Supporting You at Every Stage

@@ -140,10 +140,6 @@ a {
     align-items: start;
 }
 
-.layout-split--center {
-    align-items: center;
-}
-
 .content-grid {
     display: grid;
     gap: 1.5rem;
