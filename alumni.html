@@ -5,138 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Career Management Services for AUB alumni: explore career opportunities, become a mentor, share your story, and access career support after graduation.">
-    <title>Alumni | Career Management Services | AUB</title>
+        content="Advance your career, stay connected to the OSB community, and give back to the students following your path. Career Management Services is with you long after you graduate.">
+    <title>Career Management Services for Alumni | AUB OSB</title>
     <link href="images/logos/favicon.ico" rel="icon" type="image/x-icon" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/menu.css" />
-    <link rel="stylesheet" href="css/main.css" />
-    <script defer="" src="js/menu.js"></script>
-
-    <style>
-  /* Journey cards */
-  .journey-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .journey-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--color-surface);
-    border: 1px solid var(--color-line);
-    border-top: 3px solid var(--color-primary);
-  }
-
-  .journey-card__media { aspect-ratio: 4 / 3; }
-
-  .journey-card__body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 10px;
-    padding: 24px;
-  }
-
-  .journey-card__name {
-    font-size: 1.15rem;
-    font-weight: 500;
-    line-height: 1.25;
-  }
-
-  .journey-card__role {
-    font-size: .85rem;
-    color: var(--color-muted);
-  }
-
-  .journey-card__text {
-    font-size: .95rem;
-    color: var(--color-body-text);
-  }
-
-  .journey-card__body .cta-link {
-    margin-top: auto;
-    align-self: flex-start;
-    padding-top: 8px;
-  }
-
-  .journey-footer { margin-top: 40px; }
-
-  /* Outcomes */
-  .outcomes-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .outcome {
-    padding: 26px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-line);
-    border-top: 3px solid var(--color-primary);
-  }
-
-  .outcome__value {
-    font-size: clamp(2rem, 3.4vw, 2.6rem);
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -.04em;
-    color: var(--color-primary);
-  }
-
-  .outcome__label {
-    margin-top: 10px;
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--color-ink);
-  }
-
-  .outcome__note {
-    margin-top: 4px;
-    font-size: .78rem;
-    color: var(--color-muted);
-  }
-
-  /* Chart placeholder */
-  .chart-placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 280px;
-    margin-top: 24px;
-    padding: 32px;
-    background: var(--color-surface-muted);
-    border: 1px dashed var(--color-line);
-    text-align: center;
-  }
-
-  .chart-placeholder__title {
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--color-ink);
-  }
-
-  .chart-placeholder__caption {
-    font-size: .85rem;
-    color: var(--color-muted);
-  }
-
-  /* Responsive */
-  @media (max-width: 1000px) {
-    .journey-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .outcomes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-
-  @media (max-width: 480px) {
-    .journey-grid { grid-template-columns: 1fr; }
-    .outcomes-grid { grid-template-columns: 1fr; }
-  }
-</style>
+    <link rel="stylesheet" href="css/mainn.css" />
+    <link rel="stylesheet" href="css/alumni.css" />
+    <script>
+        /* If a photo fails to load, hide it so the brand-colored frame shows instead of a broken icon */
+        window.addEventListener("error", function (e) {
+            if (e.target && e.target.tagName === "IMG") e.target.style.visibility = "hidden";
+        }, true);
+    </script>
+    <script defer src="js/menu.js"></script>
 </head>
 
 <body>
@@ -153,33 +37,15 @@
             <!-- DESKTOP NAVIGATION -->
             <nav class="nav-osb-links" aria-label="Main navigation">
                 <ul class="osb-nav">
-                    <li class="osb-nav-item">
-                        <a href="./index.html" id="home-link">Home</a>
-                    </li>
-                    <li class="osb-nav-item">
-                        <a href="./students.html" id="students-link">Students</a>
-                    </li>
-                    <li class="osb-nav-item">
-                        <a href="./alumni.html" id="alumni-link">Alumni</a>
-                    </li>
-                    <li class="osb-nav-item">
-                        <a href="./employers.html" id="employers-link">Employers</a>
-                    </li>
-                    <li class="osb-nav-item">
-                        <a href="./partners.html" id="partners-link">Partners</a>
-                    </li>
-                    <li class="osb-nav-item">
-                        <a href="./mentorship.html" id="mentorship-link">Mentorship</a>
-                    </li>
-                    <li class="osb-nav-item">
-                        <a href="./events.html" id="events-link">Events</a>
-                    </li>
-                    <li class="osb-nav-item">
-                        <a href="./resources.html" id="resources-link">Resources</a>
-                    </li>
-                    <li class="osb-nav-item">
-                        <a href="./contact.html" id="contact-link">Contact Us</a>
-                    </li>
+                    <li class="osb-nav-item"><a href="./index.html" id="home-link">Home</a></li>
+                    <li class="osb-nav-item"><a href="./students.html" id="students-link">Students</a></li>
+                    <li class="osb-nav-item"><a href="./alumni.html" id="alumni-link">Alumni</a></li>
+                    <li class="osb-nav-item"><a href="./employers.html" id="employers-link">Employers</a></li>
+                    <li class="osb-nav-item"><a href="./partners.html" id="partners-link">Partners</a></li>
+                    <li class="osb-nav-item"><a href="./mentorship.html" id="mentorship-link">Mentorship</a></li>
+                    <li class="osb-nav-item"><a href="./events.html" id="events-link">Events</a></li>
+                    <li class="osb-nav-item"><a href="./resources.html" id="resources-link">Resources</a></li>
+                    <li class="osb-nav-item"><a href="./contact.html" id="contact-link">Contact Us</a></li>
                 </ul>
             </nav>
 
@@ -228,300 +94,652 @@
     </div>
 
     <main>
-        <!-- ================= Hero (shared component) ================= -->
-        <section class="hero hero--compact">
+        <!-- ================= Hero ================= -->
+        <section class="hero hero--rankings" id="home">
             <div class="hero__media">
-                <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=2200&q=85"
-                    alt="" role="presentation">
+                <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=2200&q=85"
+                    alt="" role="presentation" fetchpriority="high">
             </div>
-            <div class="container hero__content">
-                <nav class="breadcrumb" aria-label="Breadcrumb">
-                    <a href="index.html">Home</a>
-                    <span class="breadcrumb__sep" aria-hidden="true">/</span>
-                    <span class="breadcrumb__current">Alumni</span>
-                </nav>
 
-                <h1 class="hero__title">Career Management Services <strong>for Alumni</strong></h1>
-                <p class="hero__subtitle">Explore valuable opportunities to advance your career, build meaningful
-                    professional connections, and support and inspire the next generation of students through
-                    mentorship and engagement.</p>
+            <div class="container hero__container">
+                <div class="hero__content">
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <ol>
+                            <li><a href="./index.html">Home</a></li>
+                            <li aria-current="page">Alumni</li>
+                        </ol>
+                    </nav>
+                    <h1 class="hero__title">Your career doesn’t end at graduation. Neither does ours.</h1>
+                    <p class="hero__subtitle">
+                        Advance your career, stay connected to the OSB community, and give back to the students
+                        following your path. Career Management Services is with you long after you graduate.
+                    </p>
+                    <div class="cluster">
+                        <a class="btn btn-primary" href="#opportunities">Explore Opportunities</a>
+                        <a class="btn btn-outline" href="#mentor">Become a Mentor</a>
+                    </div>
+                </div>
 
-                <div class="btn-group">
-                    <a class="btn btn--light" href="#career-opportunities">Explore Career Opportunities</a>
-                    <a class="btn btn--ghost" href="#become-a-mentor">Become a Mentor</a>
+                <aside class="hero-rankings" aria-label="AUB employment outcome rankings">
+                    <div class="hero-rankings__item">
+                        <div class="hero-rankings__number">#2</div>
+                        <p class="hero-rankings__text">in the Middle East and Africa for Employment Outcomes ·
+                            <span>QS World University Rankings 2027</span></p>
+                    </div>
+                    <div class="hero-rankings__item">
+                        <div class="hero-rankings__number">#18</div>
+                        <p class="hero-rankings__text">worldwide for Employment Outcomes ·
+                            <span>QS World University Rankings 2027</span></p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ================= What CMS offers you ================= -->
+        <section class="section" id="offer">
+            <div class="container">
+
+                <div class="layout-split offer-intro">
+                    <div class="photo-pair">
+                        <figure class="photo photo-pair__main">
+                            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1000&q=80"
+                                alt="An OSB graduate at work in a professional setting" width="1000" height="1250"
+                                loading="lazy">
+                        </figure>
+                        <figure class="photo photo-pair__accent">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80"
+                                alt="Portrait of a confident professional" width="600" height="600" loading="lazy">
+                        </figure>
+                    </div>
+
+                    <div class="offer-intro__content">
+                        <div class="section-header">
+                            <p class="eyebrow">What CMS offers you</p>
+                            <h2>Your OSB network, for the long run.</h2>
+                            <p>Careers move in many directions: promotions, pivots, new industries, new countries.
+                                Wherever yours is heading, CMS helps you keep growing and keeps you connected to the
+                                community that shaped you.</p>
+                        </div>
+                        <p class="body-text">
+                            Look for your next role, share what you’ve learned with current students, or celebrate how
+                            far you’ve come. There is a place for you here.
+                        </p>
+                        <div class="offer-intro__list">
+                            <h3 class="label">As an alumnus, you can</h3>
+                            <ul class="check-list">
+                                <li>Find new career opportunities</li>
+                                <li>Get support through career transitions</li>
+                                <li>Mentor the next generation of business leaders</li>
+                                <li>Be featured in the Alumni Career Journey</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Services -->
+                <ul class="content-grid content-grid--3 card-grid card-grid--center">
+                    <li class="surface-card info-card">
+                        <span class="info-card__number" aria-hidden="true">01</span>
+                        <span class="icon icon-badge icon-badge--solid" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                <rect x="2" y="7" width="20" height="14" rx="2" />
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                            </svg></span>
+                        <h3>Career opportunities</h3>
+                        <p>Register on the Career Portal to explore open positions, and join the mailing list so new
+                            vacancies come to you.</p>
+                    </li>
+                    <li class="surface-card info-card">
+                        <span class="info-card__number" aria-hidden="true">02</span>
+                        <span class="icon icon-badge icon-badge--solid" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                <polyline points="15 3 21 3 21 9" />
+                                <polyline points="9 21 3 21 3 15" />
+                                <line x1="21" y1="3" x2="14" y2="10" />
+                                <line x1="3" y1="21" x2="10" y2="14" />
+                            </svg></span>
+                        <h3>Career transitions &amp; growth</h3>
+                        <p>Changing industries or aiming higher? CMS supports alumni through every transition. Access
+                            details TBC</p>
+                    </li>
+                    <li class="surface-card info-card">
+                        <span class="info-card__number" aria-hidden="true">03</span>
+                        <span class="icon icon-badge icon-badge--solid" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                                <path d="M22 11h-4l-1 2h-2" />
+                            </svg></span>
+                        <h3>Mentorship</h3>
+                        <p>Guide ambitious students, share the insights that shaped your career, and expand your own
+                            network in the process.</p>
+                    </li>
+                    <li class="surface-card info-card">
+                        <span class="info-card__number" aria-hidden="true">04</span>
+                        <span class="icon icon-badge icon-badge--solid" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="6" />
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+                            </svg></span>
+                        <h3>Alumni Career Journey</h3>
+                        <p>Get your achievements recognized and inspire students by sharing your professional story
+                            with the OSB community.</p>
+                    </li>
+                    <li class="surface-card info-card">
+                        <span class="info-card__number" aria-hidden="true">05</span>
+                        <span class="icon icon-badge icon-badge--solid" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg></span>
+                        <h3>Networking &amp; connection</h3>
+                        <p>Stay close to fellow alumni, employers and students through CMS events and engagement
+                            opportunities.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ================= Your journey with CMS ================= -->
+        <section class="section section--muted" id="journey">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Your journey with CMS</h2>
+                </div>
+
+                <ol class="timeline">
+                    <li class="timeline__item">
+                        <div class="surface-card media-card">
+                            <figure class="photo media-card__media">
+                                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=700&q=80"
+                                    alt="Graduates throwing their caps in the air" width="700" height="394"
+                                    loading="lazy">
+                                <span class="timeline__tag">Just graduated</span>
+                            </figure>
+                            <div class="media-card__body">
+                                <h3>Launch</h3>
+                                <p>Land your first role with the Career Portal and vacancy alerts.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="timeline__item">
+                        <div class="surface-card media-card">
+                            <figure class="photo media-card__media">
+                                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=700&q=80"
+                                    alt="Two young professionals working together on a laptop" width="700" height="394"
+                                    loading="lazy">
+                                <span class="timeline__tag">Early career</span>
+                            </figure>
+                            <div class="media-card__body">
+                                <h3>Grow</h3>
+                                <p>Keep building your network and your skills as you step up.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="timeline__item">
+                        <div class="surface-card media-card">
+                            <figure class="photo media-card__media">
+                                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80"
+                                    alt="A professional planning next steps at a desk" width="700" height="394"
+                                    loading="lazy">
+                                <span class="timeline__tag">Career change</span>
+                            </figure>
+                            <div class="media-card__body">
+                                <h3>Transition</h3>
+                                <p>Talk to the Career Team before your next big move.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="timeline__item">
+                        <div class="surface-card media-card">
+                            <figure class="photo media-card__media">
+                                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80"
+                                    alt="An experienced professional leading a team discussion" width="700"
+                                    height="394" loading="lazy">
+                                <span class="timeline__tag">Experienced</span>
+                            </figure>
+                            <div class="media-card__body">
+                                <h3>Lead &amp; give back</h3>
+                                <p>Mentor students and share your story with the community.</p>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ================= Career opportunities ================= -->
+        <section class="section" id="opportunities">
+            <div class="container">
+                <div class="section-header">
+                    <p class="eyebrow">Career opportunities</p>
+                    <h2>Take the next step in your career</h2>
+                    <p>Discover current employment opportunities and stay first in line for new ones.</p>
+                </div>
+
+                <div class="content-grid content-grid--2">
+                    <article class="surface-card media-card opportunity-card">
+                        <figure class="photo media-card__media">
+                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1100&q=80"
+                                alt="A bright, modern office workspace" width="1100" height="471" loading="lazy">
+                            <div class="opportunity-card__title-overlay">
+                                <span class="opportunity-card__kicker">Career Portal</span>
+                                <h3>Explore open positions</h3>
+                            </div>
+                        </figure>
+                        <div class="media-card__body">
+                            <p>Register on the Career Portal to browse available positions, events and opportunities
+                                from employers who value the OSB degree.</p>
+                            <ul class="check-list check-list--tight">
+                                <li>Browse current vacancies</li>
+                                <li>Register once, return anytime</li>
+                                <li>Find roles at every career stage</li>
+                            </ul>
+                            <a href="#" class="btn btn-primary">Register on the Career Portal</a>
+                        </div>
+                    </article>
+
+                    <article class="surface-card media-card opportunity-card">
+                        <figure class="photo media-card__media">
+                            <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1100&q=80"
+                                alt="A laptop and notebook on a tidy desk" width="1100" height="471" loading="lazy">
+                            <div class="opportunity-card__title-overlay">
+                                <span class="opportunity-card__kicker">Vacancy alerts</span>
+                                <h3>Let opportunities find you</h3>
+                            </div>
+                        </figure>
+                        <div class="media-card__body">
+                            <p>Join our mailing list to receive the latest vacancies, career updates and events straight
+                                to your inbox.</p>
+                            <ul class="check-list check-list--tight">
+                                <li>New vacancies as they open</li>
+                                <li>Career updates and resources</li>
+                                <li>Invitations to CMS events</li>
+                            </ul>
+                            <a href="#" class="btn btn-primary">Join our Mailing List</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="photo-banner">
+                    <div class="photo-banner__media">
+                        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=80"
+                            alt="" role="presentation" loading="lazy">
+                    </div>
+                    <div>
+                        <h3>Hiring? Bring OSB talent to your team.</h3>
+                        <p>Employers can connect with OSB students and graduates through CMS.</p>
+                    </div>
+                    <a href="./employers.html" class="btn btn-light">Work With CMS</a>
                 </div>
             </div>
         </section>
 
-        <!-- ================= Main content ================= -->
-        <section class="section">
-            <div class="container">
+        <!-- ================= Career support for alumni ================= -->
+        <section class="section section--muted" id="advisor">
+            <div class="container layout-split advisor-layout">
+                <div>
+                    <p class="eyebrow">Career support for alumni</p>
+                    <h2>Talk to the Career Team</h2>
+                    <p class="body-text">
+                        Facing a career transition, planning a move up, or simply want a sounding board? Reach out.
+                        Alumni can continue to access CMS support after graduation.
+                    </p>
 
-                <!-- Career opportunities -->
-                <section class="alumni-block" id="career-opportunities">
-                    <p class="alumni-block__eyebrow">Advance, connect, give back</p>
-                    <h2 class="alumni-block__title">Explore Career Opportunities</h2>
-                    <p class="alumni-block__intro">Discover current employment opportunities and take the next step in
-                        your career. Register on the Career Portal to explore available positions and join our Mailing
-                        List to receive the latest vacancies.</p>
+                    <ul class="pill-list" aria-label="Alumni career support">
+                        <li class="pill">Career transitions</li>
+                        <li class="pill">Professional growth</li>
+                        <li class="pill">Job search</li>
+                        <li class="pill">Mentorship</li>
+                    </ul>
 
-                    <div class="alumni-block__actions">
-                        <a class="btn" href="#">Career Portal</a>
-                        <a class="cta-link" href="#stay-connected">Join our Mailing List →</a>
+                    <div class="cluster">
+                        <a href="mailto:osbcareers@aub.edu.lb" class="btn btn-primary">Email the Career Team</a>
+                        <a href="#" class="btn-text-link">Meet the Team &rarr;</a>
                     </div>
-                </section>
+                </div>
 
-                <!-- Become a mentor -->
-                <section class="alumni-block" id="become-a-mentor">
-                    <div class="split">
-                        <figure class="media-frame split__media">
-                            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85"
-                                alt="Alumnus mentoring a student">
-                        </figure>
-
+                <aside class="surface-card contact-card">
+                    <h3>Contact the Career Team</h3>
+                    <dl>
                         <div>
-                            <p class="alumni-block__eyebrow">Mentorship</p>
-                            <h2 class="alumni-block__title">Become a Mentor</h2>
-                            <p class="alumni-block__intro">Share your experience, insights, and career journey with
-                                current students. Join the OSB Graduate Mentorship Program to support the next
-                                generation, make a meaningful impact, and receive a recognition and a feature through
-                                the OSB Alumni “Career Journey”.</p>
+                            <dt>Email</dt>
+                            <dd><a href="mailto:osbcareers@aub.edu.lb">osbcareers@aub.edu.lb</a></dd>
+                        </div>
+                        <div>
+                            <dt>Phone</dt>
+                            <dd>TBC</dd>
+                        </div>
+                        <div>
+                            <dt>Office</dt>
+                            <dd>Location TBC</dd>
+                        </div>
+                        <div>
+                            <dt>How alumni access services</dt>
+                            <dd>To be confirmed</dd>
+                        </div>
+                    </dl>
+                </aside>
+            </div>
+        </section>
 
-                            <div class="alumni-block__actions">
-                                <a class="btn" href="#">Mentor Form – Fill out form</a>
-                                <a class="cta-link" href="#">Learn More About OSB Graduate Mentorship Program →</a>
+        <!-- ================= Give back: become a mentor ================= -->
+        <section class="section" id="mentor">
+            <div class="container">
+                <div class="layout-split mentor-layout">
+                    <div class="photo-pair">
+                        <figure class="photo photo-pair__main">
+                            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80"
+                                alt="An alumnus mentoring a student during a one-on-one conversation" width="1000"
+                                height="1250" loading="lazy">
+                        </figure>
+                        <figure class="photo photo-pair__accent">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80"
+                                alt="A confident professional at work" width="600" height="600" loading="lazy">
+                        </figure>
+                    </div>
+
+                    <div class="mentor-content">
+                        <p class="eyebrow">Give back</p>
+                        <h2>Become a mentor</h2>
+                        <p class="body-text">Your experience is a valuable resource for the next generation of business
+                            leaders. Join the OSB Graduate Network Mentorship Program and guide ambitious students
+                            through the questions you once had.</p>
+
+                        <ol class="numbered-list">
+                            <li>
+                                <div>
+                                    <h3>Apply as a mentor</h3>
+                                    <p>Complete the Mentor Form.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <h3>Get matched</h3>
+                                    <p>You’re paired one-on-one with a student who shares your industry interests and
+                                        goals.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <h3>Meet regularly</h3>
+                                    <p>Help them with real career decisions and the unwritten rules of your industry.
+                                    </p>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <h3>Be recognized</h3>
+                                    <p>Receive recognition and a feature in the OSB Alumni Career Journey.</p>
+                                </div>
+                            </li>
+                        </ol>
+
+                        <p class="fine-print">Eligibility, duration, time commitment and application dates: TBC</p>
+                        <div class="cluster">
+                            <a href="#" class="btn btn-primary">Fill out Mentor Form</a>
+                            <a href="./mentorship.html" class="btn-text-link">About the program &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- What you gain -->
+                <div class="gain">
+                    <h3 class="label">What you gain</h3>
+                    <ul class="content-grid content-grid--3 card-grid gain__list">
+                        <li class="gain__item">
+                            <span class="icon icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                                </svg></span>
+                            <p><strong>Shape future leaders.</strong> Guide students and help build business talent
+                                across the region and beyond.</p>
+                        </li>
+                        <li class="gain__item">
+                            <span class="icon icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                    <circle cx="18" cy="5" r="3" />
+                                    <circle cx="6" cy="12" r="3" />
+                                    <circle cx="18" cy="19" r="3" />
+                                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                                </svg></span>
+                            <p><strong>Grow your network.</strong> Connect with ambitious students and fellow mentors.
+                            </p>
+                        </li>
+                        <li class="gain__item">
+                            <span class="icon icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                                    <polyline points="17 6 23 6 23 12" />
+                                </svg></span>
+                            <p><strong>Sharpen your leadership.</strong> Coaching others strengthens your own skills.
+                            </p>
+                        </li>
+                    </ul>
+                    <p class="gain__tagline">Your story could be the one a student needs to hear.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= Share your story ================= -->
+        <section class="section section--muted" id="share-story">
+            <div class="container">
+                <div class="section-header">
+                    <p class="eyebrow">OSB Alumni Career Journey</p>
+                    <h2>Share your story</h2>
+                    <p class="section-header__lead">Celebrate your journey. Inspire the next.</p>
+                    <p>Share your professional journey with the OSB community, or nominate a fellow alumnus whose
+                        accomplishments deserve to be recognized.</p>
+                </div>
+
+                <div class="join join--white">
+                    <figure class="photo join__photo">
+                        <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=900&q=80"
+                            alt="Two professionals sharing stories over a conversation" width="900" height="900"
+                            loading="lazy">
+                    </figure>
+                    <div class="join__content">
+                        <ol class="join__steps">
+                            <li>
+                                <div><strong>Submit your story</strong>Tell us about your path, your milestones and your
+                                    advice.</div>
+                            </li>
+                            <li>
+                                <div><strong>Or nominate someone</strong>Know an alumnus whose career inspires you? Put
+                                    them forward.</div>
+                            </li>
+                            <li>
+                                <div><strong>Get featured</strong>Selected stories appear in the OSB Alumni Career
+                                    Journey.</div>
+                            </li>
+                        </ol>
+                        <div class="join__foot">
+                            <div class="cluster">
+                                <a href="#" class="btn btn-primary">Share your story</a>
+                                <a href="#" class="btn btn-outline-dark">Nominate an alumnus</a>
                             </div>
                         </div>
                     </div>
-                </section>
-
-                <!-- Share your story -->
-                <section class="alumni-block" id="share-your-story">
-                    <p class="alumni-block__eyebrow">Recognition</p>
-                    <h2 class="alumni-block__title">Share Your Story</h2>
-                    <p class="alumni-block__intro">Celebrate your achievements and inspire the next generation by
-                        sharing your professional journey with the OSB community. Submit your story to be featured in
-                        the OSB “Alumni Career Journey” or nominate a fellow alumnus whose accomplishments deserve to
-                        be recognized.</p>
-
-                    <div class="alumni-block__actions">
-                        <a class="btn" href="#">Alumni Success Story – Fill out form</a>
-                    </div>
-                </section>
-
-            </div>
-        </section>
-
-        <!-- ================= Alumni Career Journey ================= -->
-        <section class="section section--muted" id="alumni-career-journey">
-            <div class="container">
-                <header class="section-heading">
-                    <h2 class="section-heading__title">Alumni Career Journey</h2>
-                    <p class="section-heading__intro">[Alumni Career Journey Introduction – TBC]</p>
-                </header>
-
-                <div class="journey-grid">
-                    <article class="journey-card">
-                        <div class="media-frame journey-card__media">
-                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80"
-                                alt="Alumni portrait">
-                        </div>
-                        <div class="journey-card__body">
-                            <h3 class="journey-card__name">[Alumni Name]</h3>
-                            <p class="journey-card__role">[Job Title · Organization · Class Year]</p>
-                            <p class="journey-card__text">[Alumni Career Journey Story – TBC]</p>
-                            <a class="cta-link" href="#">Read the journey</a>
-                        </div>
-                    </article>
-
-                    <article class="journey-card">
-                        <div class="media-frame journey-card__media">
-                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80"
-                                alt="Alumni portrait">
-                        </div>
-                        <div class="journey-card__body">
-                            <h3 class="journey-card__name">[Alumni Name]</h3>
-                            <p class="journey-card__role">[Job Title · Organization · Class Year]</p>
-                            <p class="journey-card__text">[Alumni Career Journey Story – TBC]</p>
-                            <a class="cta-link" href="#">Read the journey</a>
-                        </div>
-                    </article>
-
-                    <article class="journey-card">
-                        <div class="media-frame journey-card__media">
-                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
-                                alt="Alumni portrait">
-                        </div>
-                        <div class="journey-card__body">
-                            <h3 class="journey-card__name">[Alumni Name]</h3>
-                            <p class="journey-card__role">[Job Title · Organization · Class Year]</p>
-                            <p class="journey-card__text">[Alumni Career Journey Story – TBC]</p>
-                            <a class="cta-link" href="#">Read the journey</a>
-                        </div>
-                    </article>
-                </div>
-
-                <div class="journey-footer">
-                    <a class="cta-link" href="#share-your-story">Submit or nominate a story</a>
                 </div>
             </div>
         </section>
 
-        <!-- ================= Outcomes ================= -->
-        <section class="section" id="outcomes">
-            <div class="container">
-                <header class="section-heading">
-                    <h2 class="section-heading__title">Where alumni go</h2>
-                    <p class="section-heading__intro">Alumni career outcomes</p>
-                </header>
-
-                <p class="text-lead" style="max-width:720px">[Alumni Outcomes Introduction – TBC]</p>
-
-                <div class="outcomes-grid" style="margin-top:36px">
-                    <div class="outcome">
-                        <p class="outcome__value">—</p>
-                        <p class="outcome__label">Industries</p>
-                        <p class="outcome__note">[Alumni Data – TBC]</p>
-                    </div>
-                    <div class="outcome">
-                        <p class="outcome__value">—</p>
-                        <p class="outcome__label">Companies</p>
-                        <p class="outcome__note">[Alumni Data – TBC]</p>
-                    </div>
-                    <div class="outcome">
-                        <p class="outcome__value">—</p>
-                        <p class="outcome__label">Roles</p>
-                        <p class="outcome__note">[Alumni Data – TBC]</p>
-                    </div>
-                    <div class="outcome">
-                        <p class="outcome__value">—</p>
-                        <p class="outcome__label">Locations</p>
-                        <p class="outcome__note">[Alumni Data – TBC]</p>
-                    </div>
-                </div>
-
-                <div class="chart-placeholder">
-                    <p class="chart-placeholder__title">[Alumni Career Paths Chart – TBC]</p>
-                    <p class="chart-placeholder__caption">Industries, companies, roles, career paths, locations</p>
-                </div>
+        <!-- ================= Alumni Career Journey (same story cards as students page) ================= -->
+        <section class="section stories-band" id="alumni-journey">
+            <div class="stories-band__media">
+                <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=2000&q=80"
+                    alt="" role="presentation" loading="lazy">
             </div>
-        </section>
-
-        <!-- ================= Testimonials ================= -->
-        <section class="section section--muted" id="testimonials">
             <div class="container">
-                <header class="section-heading">
-                    <h2 class="section-heading__title">In their words</h2>
-                    <p class="section-heading__intro">Alumni testimonials</p>
-                </header>
+                <div class="carousel-head">
+                    <div class="section-header">
+                        <p class="eyebrow eyebrow--light">Alumni Career Journey</p>
+                        <h2>Where an OSB degree can take you</h2>
+                        <p>Real alumni. Real paths. Discover the roles, industries and choices behind careers that
+                            began at OSB.</p>
+                    </div>
+                    <div class="carousel-controls" hidden>
+                        <button class="carousel-btn" type="button" data-carousel="prev"
+                            aria-label="Previous story">&larr;</button>
+                        <button class="carousel-btn" type="button" data-carousel="next"
+                            aria-label="Next story">&rarr;</button>
+                    </div>
+                </div>
 
-                <div class="testimonial-list">
-                    <article class="testimonial">
-                        <figure class="media-frame testimonial__media">
-                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80"
-                                alt="Alumni portrait">
+                <div class="carousel" aria-roledescription="carousel" aria-label="Alumni stories">
+                    <div class="carousel__track">
+                        <figure class="story story--slide">
+                            <blockquote class="story__quote">
+                                <p>Alumni story pending</p>
+                            </blockquote>
+                            <figcaption class="story__author">
+                                <span class="story__avatar" aria-hidden="true">?</span>
+                                <span>
+                                    <span class="story__name">Alumnus name</span>
+                                    <span class="story__role">Class of · Role, Company</span>
+                                </span>
+                            </figcaption>
                         </figure>
-                        <div>
-                            <p class="testimonial__name">[Alumni Name]</p>
-                            <p class="testimonial__role">[Job Title · Organization]</p>
-                            <blockquote class="testimonial__quote">[Alumni Testimonial – TBC]</blockquote>
-                        </div>
-                    </article>
-
-                    <article class="testimonial">
-                        <figure class="media-frame testimonial__media">
-                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80"
-                                alt="Alumni portrait">
-                        </figure>
-                        <div>
-                            <p class="testimonial__name">[Alumni Name]</p>
-                            <p class="testimonial__role">[Job Title · Organization]</p>
-                            <blockquote class="testimonial__quote">[Alumni Testimonial – TBC]</blockquote>
-                        </div>
-                    </article>
-
-                    <article class="testimonial">
-                        <figure class="media-frame testimonial__media">
-                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80"
-                                alt="Alumni portrait">
-                        </figure>
-                        <div>
-                            <p class="testimonial__name">[Alumni Name]</p>
-                            <p class="testimonial__role">[Job Title · Organization]</p>
-                            <blockquote class="testimonial__quote">[Alumni Testimonial – TBC]</blockquote>
-                        </div>
-                    </article>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= Support after graduation ================= -->
-        <section class="section" id="support-after-graduation">
+        <!-- ================= FAQs ================= -->
+        <section class="section" id="faqs">
+            <div class="container layout-split faq-layout">
+                <div class="faq-aside">
+                    <div class="section-header">
+                        <p class="eyebrow">FAQs</p>
+                        <h2>Questions alumni ask us most</h2>
+                    </div>
+                    <figure class="photo faq-aside__photo">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80"
+                            alt="Alumni in conversation at a meeting table" width="900" height="675" loading="lazy">
+                    </figure>
+                </div>
+
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>Can I still get career support after graduating?</summary>
+                        <div class="faq-item__answer">
+                            <p>Yes! Alumni can continue to access career support and benefit from the OSB Graduate
+                                Network Mentorship Program. Contact us to learn about the resources available to you.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Where can I find job opportunities?</summary>
+                        <div class="faq-item__answer">
+                            <p>Register on the Career Portal to explore available positions, and join our mailing list
+                                to receive the latest vacancies. Career fairs, employer events and the alumni network
+                                are great sources too.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>I’m thinking about changing careers. Can CMS help?</summary>
+                        <div class="faq-item__answer">
+                            <p>CMS supports alumni through career transitions and professional growth. Contact the
+                                Career Team to talk through your next move.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>How do I become a mentor?</summary>
+                        <div class="faq-item__answer">
+                            <p>Complete the Mentor Form. You’ll be matched one-on-one with a current student based on
+                                shared industry interests, career goals and professional background.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>What do I gain as a mentor?</summary>
+                        <div class="faq-item__answer">
+                            <p>You guide ambitious students, expand your professional network, strengthen your
+                                leadership skills, and receive recognition and a feature in the OSB Alumni Career
+                                Journey.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>How can I share my story?</summary>
+                        <div class="faq-item__answer">
+                            <p>Submit your story through the Alumni Success Story form. You can also nominate a fellow
+                                alumnus whose accomplishments deserve to be recognized.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>How can I connect with other alumni?</summary>
+                        <div class="faq-item__answer">
+                            <p>Through the mentorship program, CMS events and networking opportunities, and the OSB
+                                alumni network.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CTA ================= -->
+        <section class="cta-section" id="contact">
             <div class="container">
-                <header class="section-heading">
-                    <h2 class="section-heading__title">After graduation</h2>
-                    <p class="section-heading__intro">CMS support for alumni</p>
-                </header>
-
-                <p class="text-lead" style="max-width:720px">Alumni can continue to access career support and benefit
-                    from the OSB Graduate Mentorship Program. Contact us to learn more about the resources available to
-                    you.</p>
-
-                <h3 class="alumni-block__title" style="margin-top:44px;font-size:var(--fs-heading-md)">How alumni access
-                    CMS support after graduation</h3>
-                <p class="alumni-block__intro">[Access process – TBC]</p>
-
-                <div class="steps">
-                    <article class="step">
-                        <span class="step__index">i</span>
-                        <div>
-                            <h4 class="step__title">Career opportunities</h4>
-                            <p class="step__text">Career Portal and mailing list vacancies.</p>
-                        </div>
-                    </article>
-
-                    <article class="step">
-                        <span class="step__index">ii</span>
-                        <div>
-                            <h4 class="step__title">Mentorship</h4>
-                            <p class="step__text">Give back as a mentor in the OSB Graduate Mentorship Program.</p>
-                        </div>
-                    </article>
-
-                    <article class="step">
-                        <span class="step__index">iii</span>
-                        <div>
-                            <h4 class="step__title">Alumni Career Journey</h4>
-                            <p class="step__text">Share your story or nominate a fellow alumnus.</p>
-                        </div>
-                    </article>
-
-                    <article class="step">
-                        <span class="step__index">iv</span>
-                        <div>
-                            <h4 class="step__title">[Additional Alumni Service – TBC]</h4>
-                            <p class="step__text">[Description – TBC]</p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= Final CTA ================= -->
-        <section class="section section--brand" id="stay-connected">
-            <div class="container final-cta">
-                <div>
-                    <p class="final-cta__eyebrow">Alumni?</p>
-                    <h2 class="final-cta__title">Advance your career and stay connected with the OSB community.</h2>
-                </div>
-                <div class="btn-group">
-                    <a class="btn btn--light" href="#career-opportunities">Explore Alumni Opportunities</a>
-                    <a class="btn btn--ghost" href="#become-a-mentor">Become a Mentor</a>
+                <div class="cta-section__inner">
+                    <p class="eyebrow eyebrow--light">OSB alumni</p>
+                    <h2>Once OSB, always OSB.</h2>
+                    <p>Advance your career and stay connected to the community that shaped you.</p>
+                    <div class="cluster cluster--center">
+                        <a class="btn btn-primary" href="#opportunities">Explore Opportunities</a>
+                        <a class="btn btn-outline" href="#mentor">Become a Mentor</a>
+                    </div>
+                    <p class="cta-section__meta">Career Management Services · Olayan School of Business · American
+                        University of Beirut · <a href="mailto:osbcareers@aub.edu.lb">osbcareers@aub.edu.lb</a></p>
                 </div>
             </div>
         </section>
     </main>
 
+    <!-- Mobile quick action -->
+    <a class="mobile-cta" href="#opportunities">Explore opportunities</a>
+
+    <script>
+        /* Alumni stories carousel + mobile quick action */
+        (function () {
+            var track = document.querySelector(".carousel__track");
+            var controls = document.querySelector(".carousel-controls");
+            if (track && controls) {
+                var prev = controls.querySelector('[data-carousel="prev"]');
+                var next = controls.querySelector('[data-carousel="next"]');
+                var step = function () {
+                    var slide = track.querySelector(".story--slide");
+                    var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+                    return slide ? slide.getBoundingClientRect().width + gap : track.clientWidth;
+                };
+                var update = function () {
+                    var overflow = track.scrollWidth > track.clientWidth + 2;
+                    controls.hidden = !overflow;
+                    prev.disabled = track.scrollLeft <= 2;
+                    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+                };
+                prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
+                next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+                track.addEventListener("scroll", update, { passive: true });
+                window.addEventListener("resize", update);
+                window.addEventListener("load", update);
+                update();
+            }
+
+            var cta = document.querySelector(".mobile-cta");
+            var hero = document.querySelector(".hero");
+            var footer = document.getElementById("footer-placeholder");
+            if (cta && hero) {
+                var toggle = function () {
+                    var pastHero = hero.getBoundingClientRect().bottom < 0;
+                    var atEnd = footer && footer.getBoundingClientRect().top < window.innerHeight;
+                    cta.classList.toggle("is-visible", pastHero && !atEnd);
+                };
+                window.addEventListener("scroll", toggle, { passive: true });
+                toggle();
+            }
+        })();
+    </script>
     <div id="footer-placeholder"></div>
     <script src="https://liiwaa-osb.github.io/AUB-OSB-shared-components/footer-load-V.js"></script>
     <!-- do not remove this comment -->

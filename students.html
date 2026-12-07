@@ -13,756 +13,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/menu.css" />
     <link rel="stylesheet" href="css/mainn.css" />
-    <style>
-        /* students.css — page-specific styling. Uses only mainn.css tokens and ONE shared scale:
-           body 1rem · small 0.9rem · card title 1.3rem · card padding 2rem · grid gap 1.5rem */
-
-        /* Hero */
-        .hero {
-            position: relative;
-            isolation: isolate;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            min-height: 520px;
-            padding-block: 6rem;
-            color: var(--color-white);
-        }
-
-        .hero__media {
-            position: absolute;
-            inset: 0;
-            z-index: -2;
-        }
-
-        .hero__media img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .hero::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            background: linear-gradient(90deg, rgba(0, 0, 0, .82) 0%, rgba(0, 0, 0, .55) 55%, rgba(0, 0, 0, .35) 100%), radial-gradient(40rem 24rem at 0% 100%, rgba(132, 1, 50, .5), transparent 70%);
-        }
-
-        .hero__title {
-            max-width: 760px;
-            margin-bottom: 1.25rem;
-            font-size: clamp(2rem, 4vw, 3.25rem);
-            font-weight: 700;
-            line-height: 1.12;
-            letter-spacing: -.015em;
-        }
-
-        .hero__subtitle {
-            max-width: 620px;
-            margin-bottom: 2rem;
-            font-size: clamp(1rem, 1.3vw, 1.15rem);
-            font-weight: 300;
-            line-height: 1.6;
-            color: rgba(255, 255, 255, .85);
-        }
-
-        /* Shared text rhythm */
-        .section-header p {
-            color: var(--color-text-muted);
-            font-size: 1.05rem;
-            line-height: 1.6;
-        }
-
-        .section-header p+p {
-            margin-top: .5rem;
-        }
-
-        .body-text {
-            color: var(--color-text-muted);
-            font-size: 1rem;
-            line-height: 1.6;
-        }
-
-        .card-title {
-            margin-bottom: .75rem;
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--color-black);
-        }
-
-        .fine-print {
-            color: var(--color-text-muted);
-            font-size: .9rem;
-            line-height: 1.5;
-        }
-
-        .fine-print a {
-            color: var(--color-primary);
-            font-weight: 500;
-        }
-
-        .fine-print a:hover {
-            text-decoration: underline;
-        }
-
-        .eyebrow,
-        .label,
-        .section-header p.eyebrow {
-            display: block;
-            font-size: .8rem;
-            font-weight: 700;
-            letter-spacing: .08em;
-            line-height: 1.4;
-            text-transform: uppercase;
-            color: var(--color-primary);
-        }
-
-        .eyebrow,
-        .section-header p.eyebrow {
-            margin-bottom: .5rem;
-        }
-
-        .label {
-            margin-bottom: 1rem;
-        }
-
-        .stack-gap {
-            margin-top: 1.5rem;
-        }
-
-        /* Icons (stroke style set once, so each svg only needs paths) */
-        .icon {
-            display: inline-flex;
-            margin-bottom: 1rem;
-            color: var(--color-primary);
-        }
-
-        .icon svg {
-            width: 1.6rem;
-            height: 1.6rem;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        /* Check list */
-        .check-list {
-            list-style: none;
-            padding: 0;
-            display: grid;
-            gap: .75rem;
-        }
-
-        .check-list li {
-            position: relative;
-            padding-left: 1.9rem;
-            line-height: 1.5;
-        }
-
-        .check-list li::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: .25rem;
-            width: 1rem;
-            height: 1rem;
-            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23840132' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / contain no-repeat;
-        }
-
-        .check-list--tight {
-            margin-block: 1.25rem;
-        }
-
-        .check-list--tight li {
-            color: var(--color-text-muted);
-        }
-
-        /* Cards (shared) */
-        .card {
-            padding: 2rem;
-            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
-        }
-
-        .card--lift:hover {
-            transform: translateY(-4px);
-            border-color: var(--color-primary-line);
-            box-shadow: var(--shadow-lift);
-        }
-
-        .card p {
-            color: var(--color-text-muted);
-            line-height: 1.6;
-        }
-
-        .card-grid {
-            list-style: none;
-            padding: 0;
-        }
-
-        /* What CMS offers */
-        .offer-intro {
-            margin-bottom: 2.5rem;
-            padding-block: 2rem;
-            border-block: 1px solid var(--color-border);
-            align-items: center;
-        }
-
-        .service-card {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .service-card__number {
-            position: absolute;
-            top: 1.25rem;
-            right: 1.5rem;
-            font-size: 2.25rem;
-            font-weight: 900;
-            line-height: 1;
-            color: var(--color-border);
-        }
-
-        .service-card h3 {
-            margin-bottom: .5rem;
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--color-black);
-        }
-
-
-        /* Opportunities */
-        .btn-light {
-            background: var(--color-white);
-            color: var(--color-primary);
-        }
-
-        .btn-light:hover {
-            background: var(--color-primary-tint);
-        }
-
-        .opportunity-card {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .opportunity-card .check-list {
-            margin-bottom: 1.75rem;
-        }
-
-        .opportunity-card .btn {
-            margin-top: auto;
-        }
-
-        .industry-banner {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem 2rem;
-            margin-top: 1.5rem;
-            padding: 1.75rem 2rem;
-            background: var(--color-primary);
-            color: var(--color-white);
-            border-radius: var(--radius-md);
-        }
-
-        .industry-banner h3 {
-            margin-bottom: .25rem;
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--color-white);
-        }
-
-        .industry-banner p {
-            color: rgba(255, 255, 255, .85);
-        }
-
-        /* Advisor */
-        .advisor-layout {
-            align-items: center;
-        }
-
-        .pill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: .5rem;
-            list-style: none;
-            padding: 0;
-            margin: 1.5rem 0 2rem;
-        }
-
-        .pill {
-            padding: .45rem .95rem;
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-pill);
-            background: var(--color-white);
-            font-size: .9rem;
-            font-weight: 500;
-        }
-
-        .contact-card h3 {
-            margin-bottom: 1.25rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid var(--color-border);
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--color-black);
-        }
-
-        .contact-card dl {
-            display: grid;
-            gap: 1rem;
-            margin: 0;
-        }
-
-        .contact-card dt {
-            margin-bottom: .15rem;
-            font-size: .8rem;
-            font-weight: 700;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-            color: var(--color-primary);
-        }
-
-        .contact-card dd {
-            margin: 0;
-        }
-
-        .contact-card dd a {
-            color: var(--color-primary);
-            font-weight: 500;
-        }
-
-        .contact-card dd a:hover {
-            text-decoration: underline;
-        }
-
-        /* Resources */
-        .resource-card {
-            display: flex;
-            flex-direction: column;
-            gap: .5rem;
-        }
-
-        .resource-card .icon {
-            margin-bottom: .5rem;
-        }
-
-        .resource-card h3 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--color-black);
-        }
-
-        .resource-card p {
-            flex-grow: 1;
-            margin-bottom: .5rem;
-        }
-
-        /* Seek guidance (image + steps) */
-        .mentor-layout {
-            align-items: center;
-        }
-
-        .mentor-visual {
-            margin: 0;
-            overflow: hidden;
-            border-radius: var(--radius-md);
-            aspect-ratio: 4 / 5;
-            max-height: 640px;
-        }
-
-        .mentor-visual img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .mentor-content .numbered-list {
-            --numeral-col: 4.5rem;
-            margin-block: 1.75rem 1.5rem;
-        }
-
-        .mentor-content .numbered-list>li {
-            padding-block: 1.25rem;
-        }
-
-        .mentor-content .numbered-list>li::before {
-            font-size: 1.85rem;
-        }
-
-        .mentor-content .numbered-list h3 {
-            font-size: 1.15rem;
-        }
-
-        .mentor-content .fine-print {
-            margin-bottom: 1.5rem;
-        }
-
-        /* Student Ambassadors */
-        .ambassador-card h3 {
-            margin-bottom: .5rem;
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--color-black);
-        }
-
-        .join {
-            margin-top: 3rem;
-            padding: 2rem;
-            background: var(--color-surface-muted);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-md);
-        }
-
-        .join__steps {
-            list-style: none;
-            padding: 0;
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1.5rem;
-            counter-reset: step;
-        }
-
-        .join__steps li {
-            counter-increment: step;
-            display: grid;
-            grid-template-columns: 2.25rem minmax(0, 1fr);
-            gap: .9rem;
-            align-items: start;
-            color: var(--color-text-muted);
-            line-height: 1.55;
-        }
-
-        .join__steps li::before {
-            content: counter(step);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 2.25rem;
-            height: 2.25rem;
-            border-radius: 50%;
-            background: var(--color-primary);
-            color: var(--color-white);
-            font-weight: 700;
-            font-size: .95rem;
-        }
-
-        .join__steps strong {
-            display: block;
-            margin-bottom: .15rem;
-            font-size: 1.05rem;
-            color: var(--color-black);
-        }
-
-        .join__foot {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem 2rem;
-            margin-top: 2rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid var(--color-border);
-        }
-
-        .join__foot .fine-print {
-            margin: 0;
-            max-width: 640px;
-        }
-
-        /* Journey timeline */
-        .timeline {
-            list-style: none;
-            padding: 0;
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 1.5rem;
-        }
-
-        .timeline__item {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            padding-top: 2.75rem;
-        }
-
-        .timeline__item::before {
-            content: "";
-            position: absolute;
-            top: .7rem;
-            left: 0;
-            right: -1.5rem;
-            height: 2px;
-            background: var(--color-primary-line);
-            transform: translateY(-1px);
-        }
-
-        .timeline__item:last-child::before {
-            right: 0;
-        }
-
-        .timeline__item::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 1.4rem;
-            height: 1.4rem;
-            border-radius: 50%;
-            background: var(--color-primary);
-            box-shadow: 0 0 0 6px var(--color-primary-tint);
-            transition: transform var(--transition-base);
-        }
-
-        .timeline__item:hover::after {
-            transform: scale(1.15);
-        }
-
-        .timeline__body.card {
-            flex: 1;
-            padding: 1.5rem;
-        }
-
-        .timeline__body h3 {
-            margin-bottom: .5rem;
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--color-black);
-        }
-
-        /* Stories: editorial rows with a pull-quote rule */
-        .stories {
-            border-top: 1px solid var(--color-border);
-        }
-
-        .story {
-            display: grid;
-            grid-template-columns: 260px minmax(0, 1fr);
-            gap: 3rem;
-            align-items: start;
-            margin: 0;
-            padding: 2.5rem 0;
-            border-bottom: 1px solid var(--color-border);
-        }
-
-        .story__author {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: .15rem;
-        }
-
-        .story__avatar {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 4rem;
-            height: 4rem;
-            margin-bottom: .75rem;
-            border-radius: 50%;
-            background: var(--color-primary);
-            color: var(--color-white);
-            font-size: 1.1rem;
-            font-weight: 700;
-        }
-
-        .story__name {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--color-ink);
-        }
-
-        .story__role {
-            font-size: .9rem;
-            color: var(--color-text-muted);
-        }
-
-        .story__quote {
-            margin: 0;
-            padding-left: 2rem;
-            border-left: 3px solid var(--color-primary);
-        }
-
-        .story__quote p {
-            font-size: 1.25rem;
-            line-height: 1.6;
-            color: var(--color-ink);
-        }
-
-        /* FAQ */
-        .faq-list {
-            max-width: 900px;
-            display: grid;
-            gap: .75rem;
-        }
-
-        .faq-item {
-            background: var(--color-white);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            transition: border-color var(--transition-base), box-shadow var(--transition-base);
-        }
-
-        .faq-item[open] {
-            border-color: var(--color-primary-line);
-            box-shadow: var(--shadow-lift);
-        }
-
-        .faq-item summary {
-            position: relative;
-            padding: 1.15rem 3.25rem 1.15rem 1.5rem;
-            font-weight: 600;
-            cursor: pointer;
-            list-style: none;
-        }
-
-        .faq-item summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .faq-item summary::after {
-            content: "+";
-            position: absolute;
-            top: 50%;
-            right: 1.25rem;
-            transform: translateY(-50%);
-            font-size: 1.5rem;
-            line-height: 1;
-            color: var(--color-primary);
-        }
-
-        .faq-item[open] summary::after {
-            content: "\2212";
-        }
-
-        .faq-item summary:hover {
-            color: var(--color-primary);
-        }
-
-        .faq-item__answer {
-            padding: 0 1.5rem 1.35rem;
-        }
-
-        .faq-item__answer p {
-            color: var(--color-text-muted);
-            line-height: 1.65;
-        }
-
-        @media (max-width: 760px) {
-            .join__steps {
-                grid-template-columns: minmax(0, 1fr);
-            }
-        }
-
-        @media (max-width: 640px) {
-            .hero {
-                padding-block: 4rem;
-                min-height: auto;
-            }
-
-            .card {
-                padding: 1.5rem 1.35rem;
-            }
-
-            .join {
-                padding: 1.5rem 1.35rem;
-            }
-
-            .industry-banner {
-                padding: 1.5rem 1.35rem;
-            }
-
-            .faq-item summary {
-                padding: 1rem 2.75rem 1rem 1.1rem;
-            }
-
-            .faq-item__answer {
-                padding: 0 1.1rem 1.15rem;
-            }
-        }
-
-        @media (max-width: 1024px) {
-            .timeline {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                row-gap: 2rem;
-            }
-
-            .timeline__item:nth-child(2n)::before {
-                right: 0;
-            }
-
-            .story {
-                grid-template-columns: 200px minmax(0, 1fr);
-                gap: 2rem;
-            }
-        }
-
-        @media (max-width: 760px) {
-            .story {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 1.5rem;
-                padding-block: 2rem;
-            }
-
-            .story__author {
-                display: grid;
-                grid-template-columns: auto 1fr;
-                column-gap: 1rem;
-                align-items: center;
-            }
-
-            .story__avatar {
-                grid-row: 1 / 3;
-                width: 3.25rem;
-                height: 3.25rem;
-                margin: 0;
-                font-size: 1rem;
-            }
-
-            .story__quote p {
-                font-size: 1.1rem;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .timeline {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 1.25rem;
-            }
-
-            .timeline__item {
-                padding: 0 0 0 2.75rem;
-            }
-
-            .timeline__item:nth-child(n)::before {
-                top: 2rem;
-                bottom: -1.25rem;
-                left: .7rem;
-                right: auto;
-                width: 2px;
-                height: auto;
-                transform: translateX(-1px);
-            }
-
-            .timeline__item:last-child::before {
-                display: none;
-            }
-
-            .timeline__item::after {
-                top: 1.3rem;
-            }
-
-            .story__quote {
-                padding-left: 1.25rem;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/students.css" />
+    <script>
+        /* If a photo fails to load, hide it so the brand-colored frame shows instead of a broken icon */
+        window.addEventListener("error", function (e) {
+            if (e.target && e.target.tagName === "IMG") e.target.style.visibility = "hidden";
+        }, true);
+    </script>
     <script defer src="js/menu.js"></script>
 </head>
 
@@ -862,31 +119,48 @@
         <!-- ================= What CMS offers you ================= -->
         <section class="section" id="offer">
             <div class="container">
-                <div class="section-header">
-                    <p class="eyebrow">One team. Every stage of your career.</p>
-                    <h2>What CMS offers you</h2>
-                    <p>Career development is a lifelong process. We support you from your first year at OSB through
-                        graduation and long after, so you never have to figure it out alone.</p>
+
+                <!-- Intro: overlapping photos + copy -->
+                <div class="layout-split offer-intro">
+                    <div class="photo-pair">
+                        <figure class="photo photo-pair__main">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80"
+                                alt="Students working together around a table" width="1000" height="1250"
+                                loading="lazy">
+                        </figure>
+                        <figure class="photo photo-pair__accent">
+                            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=80"
+                                alt="A student in a one-on-one conversation with an advisor" width="600" height="600"
+                                loading="lazy">
+                        </figure>
+                    </div>
+
+                    <div class="offer-intro__content">
+                        <div class="section-header">
+                            <p class="eyebrow">One team. Every stage of your career.</p>
+                            <h2>What CMS offers you</h2>
+                            <p>Career development is a lifelong process. We support you from your first year at OSB
+                                through graduation and long after, so you never have to figure it out alone.</p>
+                        </div>
+                        <p class="body-text">
+                            Unsure of your path? Building your first CV? Chasing an internship or a first job? Our
+                            advisors work with you one-on-one, and our employer and alumni connections open doors you
+                            can’t open alone.
+                        </p>
+                        <ul class="check-list">
+                            <li>Prepare you for a competitive and changing job market</li>
+                            <li>Build your career skills, confidence and workplace readiness</li>
+                            <li>Connect you with jobs, internships and career opportunities</li>
+                            <li>Link you with alumni and employers who can open doors</li>
+                        </ul>
+                    </div>
                 </div>
 
-                <div class="offer-intro layout-split">
-                    <p class="body-text">
-                        Unsure of your path? Building your first CV? Chasing an internship or a first job? Our
-                        advisors work with you one-on-one, and our employer and alumni connections open doors you
-                        can’t open alone.
-                    </p>
-                    <ul class="check-list">
-                        <li>Prepare you for a competitive and changing job market</li>
-                        <li>Build your career skills, confidence and workplace readiness</li>
-                        <li>Connect you with jobs, internships and career opportunities</li>
-                        <li>Link you with alumni and employers who can open doors</li>
-                    </ul>
-                </div>
-
+                <!-- Services -->
                 <ul class="content-grid content-grid--3 card-grid">
-                    <li class="surface-card card card--lift service-card">
-                        <span class="service-card__number" aria-hidden="true">01</span>
-                        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                    <li class="surface-card info-card">
+                        <span class="info-card__number" aria-hidden="true">01</span>
+                        <span class="icon icon-badge icon-badge--solid" aria-hidden="true"><svg viewBox="0 0 24 24">
                                 <circle cx="12" cy="12" r="10" />
                                 <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
                             </svg></span>
@@ -894,9 +168,9 @@
                         <p>Not sure what you want to do? Perfect starting point. Advisors
                             help you turn your interests, strengths and goals into a clear plan, one-on-one.</p>
                     </li>
-                    <li class="surface-card card card--lift service-card">
-                        <span class="service-card__number" aria-hidden="true">02</span>
-                        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                    <li class="surface-card info-card">
+                        <span class="info-card__number" aria-hidden="true">02</span>
+                        <span class="icon icon-badge icon-badge--solid" aria-hidden="true"><svg viewBox="0 0 24 24">
                                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                                 <polyline points="14 2 14 8 20 8" />
                                 <line x1="16" y1="13" x2="8" y2="13" />
@@ -906,9 +180,9 @@
                         <p>Get your CV tailored, your answers sharpened and your confidence
                             up. Book a mock interview before the real one.</p>
                     </li>
-                    <li class="surface-card card card--lift service-card">
-                        <span class="service-card__number" aria-hidden="true">03</span>
-                        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                    <li class="surface-card info-card">
+                        <span class="info-card__number" aria-hidden="true">03</span>
+                        <span class="icon icon-badge icon-badge--solid" aria-hidden="true"><svg viewBox="0 0 24 24">
                                 <rect x="2" y="7" width="20" height="14" rx="2" />
                                 <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
                             </svg></span>
@@ -916,9 +190,9 @@
                         <p>Find internships and full-time roles through the Career Portal,
                             career fairs and employer events. Start early: first and second years are welcome.</p>
                     </li>
-                    <li class="surface-card card card--lift service-card">
-                        <span class="service-card__number" aria-hidden="true">04</span>
-                        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                    <li class="surface-card info-card">
+                        <span class="info-card__number" aria-hidden="true">04</span>
+                        <span class="icon icon-badge icon-badge--solid" aria-hidden="true"><svg viewBox="0 0 24 24">
                                 <path d="M9 18h6" />
                                 <path d="M10 22h4" />
                                 <path
@@ -928,9 +202,9 @@
                         <p>Hands-on sessions that build the skills employers look for and
                             give you real insight into the industries you’re considering.</p>
                     </li>
-                    <li class="surface-card card card--lift service-card">
-                        <span class="service-card__number" aria-hidden="true">05</span>
-                        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                    <li class="surface-card info-card">
+                        <span class="info-card__number" aria-hidden="true">05</span>
+                        <span class="icon icon-badge icon-badge--solid" aria-hidden="true"><svg viewBox="0 0 24 24">
                                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                                 <circle cx="9" cy="7" r="4" />
                                 <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
@@ -940,9 +214,9 @@
                         <p>Meet employers, alumni and industry professionals face to face,
                             and learn how to turn one conversation into a lasting connection.</p>
                     </li>
-                    <li class="surface-card card card--lift service-card">
-                        <span class="service-card__number" aria-hidden="true">06</span>
-                        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                    <li class="surface-card info-card">
+                        <span class="info-card__number" aria-hidden="true">06</span>
+                        <span class="icon icon-badge icon-badge--solid" aria-hidden="true"><svg viewBox="0 0 24 24">
                                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                                 <circle cx="12" cy="7" r="4" />
                                 <path d="M22 11h-4l-1 2h-2" />
@@ -966,32 +240,61 @@
 
                 <ol class="timeline">
                     <li class="timeline__item">
-                        <div class="surface-card card card--lift timeline__body">
-                            <p class="eyebrow">First year</p>
-                            <h3>Explore</h3>
-                            <p>Discover your interests, meet the CMS team, join workshops and start your CV.</p>
+                        <div class="surface-card media-card">
+                            <figure class="photo media-card__media">
+                                <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=700&q=80"
+                                    alt="A university campus building" width="700" height="394" loading="lazy">
+                                <span class="timeline__tag">First year</span>
+                            </figure>
+                            <div class="media-card__body">
+                                <h3>Explore</h3>
+                                <p>Discover your interests, meet the CMS team, join workshops and start your CV.</p>
+                            </div>
                         </div>
                     </li>
                     <li class="timeline__item">
-                        <div class="surface-card card card--lift timeline__body">
-                            <p class="eyebrow">Middle years</p>
-                            <h3>Build</h3>
-                            <p>Land your first internship, practice interviews, find a mentor and grow your network.</p>
+                        <div class="surface-card media-card">
+                            <figure class="photo media-card__media">
+                                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=700&q=80"
+                                    alt="Two young professionals working together on a laptop" width="700" height="394"
+                                    loading="lazy">
+                                <span class="timeline__tag">Middle years</span>
+                            </figure>
+                            <div class="media-card__body">
+                                <h3>Build</h3>
+                                <p>Land your first internship, practice interviews, find a mentor and grow your network.
+                                </p>
+                            </div>
                         </div>
                     </li>
                     <li class="timeline__item">
-                        <div class="surface-card card card--lift timeline__body">
-                            <p class="eyebrow">Final year</p>
-                            <h3>Launch</h3>
-                            <p>Target full-time roles, polish your applications and meet employers at career events.</p>
+                        <div class="surface-card media-card">
+                            <figure class="photo media-card__media">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80"
+                                    alt="A confident young professional at work" width="700" height="394"
+                                    loading="lazy">
+                                <span class="timeline__tag">Final year</span>
+                            </figure>
+                            <div class="media-card__body">
+                                <h3>Launch</h3>
+                                <p>Target full-time roles, polish your applications and meet employers at career events.
+                                </p>
+                            </div>
                         </div>
                     </li>
                     <li class="timeline__item">
-                        <div class="surface-card card card--lift timeline__body">
-                            <p class="eyebrow">After graduation</p>
-                            <h3>Grow</h3>
-                            <p>Keep your advisor, your mentor network and our opportunities. Give back as a mentor
-                                yourself.</p>
+                        <div class="surface-card media-card">
+                            <figure class="photo media-card__media">
+                                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=700&q=80"
+                                    alt="Graduates throwing their caps in the air" width="700" height="394"
+                                    loading="lazy">
+                                <span class="timeline__tag">After graduation</span>
+                            </figure>
+                            <div class="media-card__body">
+                                <h3>Grow</h3>
+                                <p>Keep your advisor, your mentor network and our opportunities. Give back as a mentor
+                                    yourself.</p>
+                            </div>
                         </div>
                     </li>
                 </ol>
@@ -1009,33 +312,51 @@
                 </div>
 
                 <div class="content-grid content-grid--2">
-                    <article class="surface-card card card--lift opportunity-card">
-                        <h3 class="card-title">Internships</h3>
-                        <p>Turn classroom learning into experience that gets you
-                            hired. You can start as early as your first or second year, and many employers recruit
-                            months ahead, so check deadlines often.</p>
-                        <ul class="check-list check-list--tight">
-                            <li>Browse the latest internship listings</li>
-                            <li>Get your CV reviewed and practice with a mock interview</li>
-                            <li>Learn from other students’ internship experiences</li>
-                        </ul>
-                        <a href="#" class="btn btn-primary">View Internships &rarr;</a>
+                    <article class="surface-card media-card opportunity-card">
+                        <figure class="photo media-card__media">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1100&q=80"
+                                alt="Interns collaborating with a team around a whiteboard" width="1100" height="471"
+                                loading="lazy">
+                            <h3 class="opportunity-card__title-overlay">Internships</h3>
+                        </figure>
+                        <div class="media-card__body">
+                            <p>Turn classroom learning into experience that gets you
+                                hired. You can start as early as your first or second year, and many employers recruit
+                                months ahead, so check deadlines often.</p>
+                            <ul class="check-list check-list--tight">
+                                <li>Browse the latest internship listings</li>
+                                <li>Get your CV reviewed and practice with a mock interview</li>
+                                <li>Learn from other students’ internship experiences</li>
+                            </ul>
+                            <a href="#" class="btn btn-primary">View Internships &rarr;</a>
+                        </div>
                     </article>
 
-                    <article class="surface-card card card--lift opportunity-card">
-                        <h3 class="card-title">Full-time roles</h3>
-                        <p>Ready to graduate into a great role? Log in to the Career
-                            Portal to explore vacancies, events and employer opportunities.</p>
-                        <ul class="check-list check-list--tight">
-                            <li>Explore current graduate and full-time vacancies</li>
-                            <li>Meet employers at career fairs and recruitment events</li>
-                            <li>Connect with alumni working in your field</li>
-                        </ul>
-                        <a href="#" class="btn btn-primary">Open the Career Portal &rarr;</a>
+                    <article class="surface-card media-card opportunity-card">
+                        <figure class="photo media-card__media">
+                            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=80"
+                                alt="A team meeting around a table in a modern office" width="1100" height="471"
+                                loading="lazy">
+                            <h3 class="opportunity-card__title-overlay">Full-time roles</h3>
+                        </figure>
+                        <div class="media-card__body">
+                            <p>Ready to graduate into a great role? Log in to the Career
+                                Portal to explore vacancies, events and employer opportunities.</p>
+                            <ul class="check-list check-list--tight">
+                                <li>Explore current graduate and full-time vacancies</li>
+                                <li>Meet employers at career fairs and recruitment events</li>
+                                <li>Connect with alumni working in your field</li>
+                            </ul>
+                            <a href="#" class="btn btn-primary">Open the Career Portal &rarr;</a>
+                        </div>
                     </article>
                 </div>
 
-                <div class="industry-banner">
+                <div class="photo-banner">
+                    <div class="photo-banner__media">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1800&q=80"
+                            alt="" role="presentation" loading="lazy">
+                    </div>
                     <div>
                         <h3>Never miss an opening</h3>
                         <p>Join our mailing list for the latest opportunities, resources
@@ -1071,7 +392,7 @@
                     </div>
                 </div>
 
-                <aside class="surface-card card contact-card">
+                <aside class="surface-card contact-card">
                     <h3>Contact the Career Team</h3>
                     <dl>
                         <div>
@@ -1106,48 +427,75 @@
                 </div>
 
                 <div class="content-grid content-grid--4">
-                    <a class="surface-card card card--lift resource-card" href="#">
-                        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                                <polyline points="14 2 14 8 20 8" />
-                                <line x1="16" y1="13" x2="8" y2="13" />
-                                <line x1="16" y1="17" x2="8" y2="17" />
-                            </svg></span>
-                        <h3>CV &amp; resume resources</h3>
-                        <p>Practical tips and templates to showcase your skills,
-                            experience and achievements.</p>
-                        <span class="btn-text-link">Explore CV resources &rarr;</span>
+                    <a class="surface-card media-card resource-card" href="#">
+                        <figure class="photo media-card__media">
+                            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=700&q=80"
+                                alt="Hands writing notes in a notebook" width="700" height="438" loading="lazy">
+                        </figure>
+                        <div class="media-card__body">
+                            <span class="icon icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                    <line x1="16" y1="13" x2="8" y2="13" />
+                                    <line x1="16" y1="17" x2="8" y2="17" />
+                                </svg></span>
+                            <h3>CV &amp; resume resources</h3>
+                            <p>Practical tips and templates to showcase your skills,
+                                experience and achievements.</p>
+                            <span class="btn-text-link">Explore CV resources &rarr;</span>
+                        </div>
                     </a>
 
-                    <a class="surface-card card card--lift resource-card" href="#">
-                        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">
-                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                            </svg></span>
-                        <h3>Interview preparation</h3>
-                        <p>Prepare, communicate your strengths and approach every
-                            interview with confidence.</p>
-                        <span class="btn-text-link">Explore interview guides &rarr;</span>
+                    <a class="surface-card media-card resource-card" href="#">
+                        <figure class="photo media-card__media">
+                            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=700&q=80"
+                                alt="A candidate in conversation during an interview" width="700" height="438"
+                                loading="lazy">
+                        </figure>
+                        <div class="media-card__body">
+                            <span class="icon icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                </svg></span>
+                            <h3>Interview preparation</h3>
+                            <p>Prepare, communicate your strengths and approach every
+                                interview with confidence.</p>
+                            <span class="btn-text-link">Explore interview guides &rarr;</span>
+                        </div>
                     </a>
 
-                    <a class="surface-card card card--lift resource-card" href="#">
-                        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">
-                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                            </svg></span>
-                        <h3>LinkedIn &amp; professional presence</h3>
-                        <p>Optimize your profile, highlight your experience and expand
-                            your network.</p>
-                        <span class="btn-text-link">Explore LinkedIn resources &rarr;</span>
+                    <a class="surface-card media-card resource-card" href="#">
+                        <figure class="photo media-card__media">
+                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80"
+                                alt="A laptop open on a desk during online networking" width="700" height="438"
+                                loading="lazy">
+                        </figure>
+                        <div class="media-card__body">
+                            <span class="icon icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                                </svg></span>
+                            <h3>LinkedIn &amp; professional presence</h3>
+                            <p>Optimize your profile, highlight your experience and expand
+                                your network.</p>
+                            <span class="btn-text-link">Explore LinkedIn resources &rarr;</span>
+                        </div>
                     </a>
 
-                    <a class="surface-card card card--lift resource-card" href="#">
-                        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">
-                                <path
-                                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                            </svg></span>
-                        <h3>Skills workshops</h3>
-                        <p>Interactive workshops designed for real-world success.</p>
-                        <span class="btn-text-link">Events &amp; workshops &rarr;</span>
+                    <a class="surface-card media-card resource-card" href="#">
+                        <figure class="photo media-card__media">
+                            <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&w=700&q=80"
+                                alt="A speaker leading an interactive workshop" width="700" height="438"
+                                loading="lazy">
+                        </figure>
+                        <div class="media-card__body">
+                            <span class="icon icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                                </svg></span>
+                            <h3>Skills workshops</h3>
+                            <p>Interactive workshops designed for real-world success.</p>
+                            <span class="btn-text-link">Events &amp; workshops &rarr;</span>
+                        </div>
                     </a>
                 </div>
 
@@ -1160,11 +508,17 @@
         <!-- ================= Seek guidance ================= -->
         <section class="section section--muted" id="mentorship">
             <div class="container layout-split mentor-layout">
-                <figure class="mentor-visual">
-                    <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80"
-                        alt="An alumnus mentoring a student during a one-on-one conversation" width="1000" height="1250"
-                        loading="lazy">
-                </figure>
+                <div class="photo-pair">
+                    <figure class="photo photo-pair__main">
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80"
+                            alt="An alumnus mentoring a student during a one-on-one conversation" width="1000"
+                            height="1250" loading="lazy">
+                    </figure>
+                    <figure class="photo photo-pair__accent">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80"
+                            alt="Portrait of a confident professional" width="600" height="600" loading="lazy">
+                    </figure>
+                </div>
 
                 <div class="mentor-content">
                     <p class="eyebrow">Seek guidance</p>
@@ -1213,24 +567,30 @@
         <!-- ================= Student Ambassadors ================= -->
         <section class="section" id="ambassadors">
             <div class="container">
-                <div class="section-header">
-                    <p class="eyebrow">Student Ambassadors</p>
-                    <h2>Be the face of CMS on campus</h2>
-                    <p>Ambassadors are OSB students who connect their peers to career opportunities, promote CMS events
-                        and workshops, and bring student voices to the Career Team.</p>
+                <div class="layout-split ambassador-intro">
+                    <div class="section-header">
+                        <p class="eyebrow">Student Ambassadors</p>
+                        <h2>Be the face of CMS on campus</h2>
+                        <p>Ambassadors are OSB students who connect their peers to career opportunities, promote CMS
+                            events and workshops, and bring student voices to the Career Team.</p>
+                    </div>
+                    <figure class="photo ambassador-intro__photo">
+                        <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1100&q=80"
+                            alt="A group of students joining hands as a team" width="1100" height="688" loading="lazy">
+                    </figure>
                 </div>
 
                 <ul class="content-grid content-grid--3 card-grid">
-                    <li class="surface-card card card--lift ambassador-card">
-                        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                    <li class="surface-card info-card">
+                        <span class="icon icon-badge icon-badge--solid" aria-hidden="true"><svg viewBox="0 0 24 24">
                                 <path d="M3 11l18-5v12L3 14v-3z" />
                                 <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
                             </svg></span>
                         <h3>Promote opportunities</h3>
                         <p>Help fellow students learn about internships, workshops, fairs and CMS services.</p>
                     </li>
-                    <li class="surface-card card card--lift ambassador-card">
-                        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                    <li class="surface-card info-card">
+                        <span class="icon icon-badge icon-badge--solid" aria-hidden="true"><svg viewBox="0 0 24 24">
                                 <rect x="3" y="4" width="18" height="18" rx="2" />
                                 <line x1="16" y1="2" x2="16" y2="6" />
                                 <line x1="8" y1="2" x2="8" y2="6" />
@@ -1239,8 +599,8 @@
                         <h3>Support events</h3>
                         <p>Help welcome employers and guests and run career events smoothly.</p>
                     </li>
-                    <li class="surface-card card card--lift ambassador-card">
-                        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                    <li class="surface-card info-card">
+                        <span class="icon icon-badge icon-badge--solid" aria-hidden="true"><svg viewBox="0 0 24 24">
                                 <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
                                 <polyline points="17 6 23 6 23 12" />
                             </svg></span>
@@ -1251,31 +611,42 @@
                 </ul>
 
                 <div class="join">
-                    <h3 class="label">How to join</h3>
-                    <ol class="join__steps">
-                        <li>
-                            <div><strong>Check the call for applications</strong>Announced through the CMS mailing list
-                                and channels.</div>
-                        </li>
-                        <li>
-                            <div><strong>Submit your application</strong>Share why you’d like to represent CMS.</div>
-                        </li>
-                        <li>
-                            <div><strong>Meet the team</strong>Selected candidates are welcomed into the ambassador
-                                group.</div>
-                        </li>
-                    </ol>
-                    <div class="join__foot">
-                        <p class="fine-print">Eligibility, selection process, commitment and the application form: TBC
-                            · Questions? <a href="mailto:osbcareers@aub.edu.lb">osbcareers@aub.edu.lb</a></p>
-                        <a href="#" class="btn btn-primary">Apply as an Ambassador</a>
+                    <figure class="photo join__photo">
+                        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80"
+                            alt="Students welcoming guests at a campus event" width="900" height="900" loading="lazy">
+                    </figure>
+                    <div class="join__content">
+                        <h3 class="label">How to join</h3>
+                        <ol class="join__steps">
+                            <li>
+                                <div><strong>Check the call for applications</strong>Announced through the CMS mailing
+                                    list and channels.</div>
+                            </li>
+                            <li>
+                                <div><strong>Submit your application</strong>Share why you’d like to represent CMS.
+                                </div>
+                            </li>
+                            <li>
+                                <div><strong>Meet the team</strong>Selected candidates are welcomed into the ambassador
+                                    group.</div>
+                            </li>
+                        </ol>
+                        <div class="join__foot">
+                            <p class="fine-print">Eligibility, selection process, commitment and the application form:
+                                TBC · Questions? <a href="mailto:osbcareers@aub.edu.lb">osbcareers@aub.edu.lb</a></p>
+                            <a href="#" class="btn btn-primary">Apply as an Ambassador</a>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ================= Student stories ================= -->
-        <section class="section section--muted" id="stories">
+        <section class="section stories-band" id="stories">
+            <div class="stories-band__media">
+                <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=2000&q=80"
+                    alt="" role="presentation" loading="lazy">
+            </div>
             <div class="container">
                 <div class="section-header">
                     <h2>Student stories</h2>
@@ -1283,13 +654,8 @@
                         their careers.</p>
                 </div>
 
-                <div class="stories">
+                <div class="content-grid content-grid--2">
                     <figure class="story">
-                        <figcaption class="story__author">
-                            <span class="story__avatar" aria-hidden="true">SB</span>
-                            <span class="story__name">Sophia Bou Zeidan</span>
-                            <span class="story__role">OSB Student</span>
-                        </figcaption>
                         <blockquote class="story__quote">
                             <p>"OSB has played a major role in shaping the start of my professional journey. With the
                                 support of my professors and OSB’s Career Management Services, which consistently shared
@@ -1299,20 +665,29 @@
                                 activities and gave me a strong foundation going into my internship at PwC Middle East."
                             </p>
                         </blockquote>
+                        <figcaption class="story__author">
+                            <span class="story__avatar" aria-hidden="true">SB</span>
+                            <span>
+                                <span class="story__name">Sophia Bou Zeidan</span>
+                                <span class="story__role">OSB Student</span>
+                            </span>
+                        </figcaption>
                     </figure>
 
                     <figure class="story">
-                        <figcaption class="story__author">
-                            <span class="story__avatar" aria-hidden="true">TD</span>
-                            <span class="story__name">Talal Dayya</span>
-                            <span class="story__role">OSB Student</span>
-                        </figcaption>
                         <blockquote class="story__quote">
                             <p>"The Career Management Services at OSB helped me explore internship opportunities and
                                 learn from other students’ experiences, giving me a clearer idea of what to expect
                                 during my internship. This helped me better prepare for the experience and make
                                 informed decisions about my career path."</p>
                         </blockquote>
+                        <figcaption class="story__author">
+                            <span class="story__avatar" aria-hidden="true">TD</span>
+                            <span>
+                                <span class="story__name">Talal Dayya</span>
+                                <span class="story__role">OSB Student</span>
+                            </span>
+                        </figcaption>
                     </figure>
                 </div>
             </div>
@@ -1320,105 +695,111 @@
 
         <!-- ================= FAQs ================= -->
         <section class="section" id="faqs">
-            <div class="container">
-                <div class="section-header">
-                    <h2>Questions students ask us most</h2>
+            <div class="container layout-split faq-layout">
+                <div class="faq-aside">
+                    <div class="section-header">
+                        <h2>Questions students ask us most</h2>
+                    </div>
+                    <figure class="photo faq-aside__photo">
+                        <img src="https://images.unsplash.com/photo-1606761568499-6d2451b23c66?auto=format&fit=crop&w=900&q=80"
+                            alt="Students studying together with a laptop" width="900" height="675" loading="lazy">
+                    </figure>
                 </div>
 
                 <div class="faq-list">
-                    <details class="faq-item">
-                        <summary>How do I find an internship?</summary>
-                        <div class="faq-item__answer">
-                            <p>Start by exploring internship opportunities through the university’s career portal,
-                                career fairs, employer events, and networking opportunities. You can also speak with a
-                                career advisor who can help you identify suitable opportunities and guide you through
-                                the application process.</p>
-                        </div>
-                    </details>
+                        <details class="faq-item">
+                            <summary>How do I find an internship?</summary>
+                            <div class="faq-item__answer">
+                                <p>Start by exploring internship opportunities through the university’s career portal,
+                                    career fairs, employer events, and networking opportunities. You can also speak with a
+                                    career advisor who can help you identify suitable opportunities and guide you through
+                                    the application process.</p>
+                            </div>
+                        </details>
 
-                    <details class="faq-item">
-                        <summary>When can I apply for an internship?</summary>
-                        <div class="faq-item__answer">
-                            <p>You can start looking as early as your first or second year of study. Many employers
-                                recruit several months before the internship begins, so start early and check deadlines
-                                regularly.</p>
-                        </div>
-                    </details>
+                        <details class="faq-item">
+                            <summary>When can I apply for an internship?</summary>
+                            <div class="faq-item__answer">
+                                <p>You can start looking as early as your first or second year of study. Many employers
+                                    recruit several months before the internship begins, so start early and check deadlines
+                                    regularly.</p>
+                            </div>
+                        </details>
 
-                    <details class="faq-item">
-                        <summary>What if I don’t know what career I want?</summary>
-                        <div class="faq-item__answer">
-                            <p>That’s completely normal. Career advisors can help you explore your interests, skills,
-                                values, and options through career assessments, one-on-one guidance, workshops, and
-                                conversations with professionals and alumni.</p>
-                        </div>
-                    </details>
+                        <details class="faq-item">
+                            <summary>What if I don’t know what career I want?</summary>
+                            <div class="faq-item__answer">
+                                <p>That’s completely normal. Career advisors can help you explore your interests, skills,
+                                    values, and options through career assessments, one-on-one guidance, workshops, and
+                                    conversations with professionals and alumni.</p>
+                            </div>
+                        </details>
 
-                    <details class="faq-item">
-                        <summary>How can I make my CV stand out?</summary>
-                        <div class="faq-item__answer">
-                            <p>Tailor your CV to each position by highlighting relevant skills and experiences. Use our
-                                resources for guidance or book an appointment for personalized support.</p>
-                        </div>
-                    </details>
+                        <details class="faq-item">
+                            <summary>How can I make my CV stand out?</summary>
+                            <div class="faq-item__answer">
+                                <p>Tailor your CV to each position by highlighting relevant skills and experiences. Use our
+                                    resources for guidance or book an appointment for personalized support.</p>
+                            </div>
+                        </details>
 
-                    <details class="faq-item">
-                        <summary>How do I get ready for my first interview?</summary>
-                        <div class="faq-item__answer">
-                            <p>Research the organization and role, practice common interview questions, and book a mock
-                                interview with a career advisor to build confidence.</p>
-                        </div>
-                    </details>
+                        <details class="faq-item">
+                            <summary>How do I get ready for my first interview?</summary>
+                            <div class="faq-item__answer">
+                                <p>Research the organization and role, practice common interview questions, and book a mock
+                                    interview with a career advisor to build confidence.</p>
+                            </div>
+                        </details>
 
-                    <details class="faq-item">
-                        <summary>Where can I find job opportunities?</summary>
-                        <div class="faq-item__answer">
-                            <p>Through the career portal, career fairs, employer events, company websites, and the
-                                alumni network. Join our mailing list to receive the latest opportunities.</p>
-                        </div>
-                    </details>
+                        <details class="faq-item">
+                            <summary>Where can I find job opportunities?</summary>
+                            <div class="faq-item__answer">
+                                <p>Through the career portal, career fairs, employer events, company websites, and the
+                                    alumni network. Join our mailing list to receive the latest opportunities.</p>
+                            </div>
+                        </details>
 
-                    <details class="faq-item">
-                        <summary>How can I connect with employers and alumni?</summary>
-                        <div class="faq-item__answer">
-                            <p>Attend career fairs, employer events, and networking opportunities, and connect with
-                                alumni through the university’s network. CMS can help you build meaningful connections.
-                            </p>
-                        </div>
-                    </details>
+                        <details class="faq-item">
+                            <summary>How can I connect with employers and alumni?</summary>
+                            <div class="faq-item__answer">
+                                <p>Attend career fairs, employer events, and networking opportunities, and connect with
+                                    alumni through the university’s network. CMS can help you build meaningful connections.
+                                </p>
+                            </div>
+                        </details>
 
-                    <details class="faq-item">
-                        <summary>Can I get career support after graduation?</summary>
-                        <div class="faq-item__answer">
-                            <p>Yes! Alumni can continue to access career support and benefit from the OSB Graduate
-                                Network Mentorship Program. Contact us to learn more.</p>
-                        </div>
-                    </details>
+                        <details class="faq-item">
+                            <summary>Can I get career support after graduation?</summary>
+                            <div class="faq-item__answer">
+                                <p>Yes! Alumni can continue to access career support and benefit from the OSB Graduate
+                                    Network Mentorship Program. Contact us to learn more.</p>
+                            </div>
+                        </details>
 
-                    <details class="faq-item">
-                        <summary>How can I build my professional network?</summary>
-                        <div class="faq-item__answer">
-                            <p>Attend events, connect with alumni and professionals, and maintain relationships with
-                                your industry connections.</p>
-                        </div>
-                    </details>
+                        <details class="faq-item">
+                            <summary>How can I build my professional network?</summary>
+                            <div class="faq-item__answer">
+                                <p>Attend events, connect with alumni and professionals, and maintain relationships with
+                                    your industry connections.</p>
+                            </div>
+                        </details>
 
-                    <details class="faq-item">
-                        <summary>How can I connect with alumni in my field of interest?</summary>
-                        <div class="faq-item__answer">
-                            <p>Explore our Alumni section to discover graduates in industries and roles that interest
-                                you, or connect through the Mentorship Program for career insights and advice.</p>
-                        </div>
-                    </details>
+                        <details class="faq-item">
+                            <summary>How can I connect with alumni in my field of interest?</summary>
+                            <div class="faq-item__answer">
+                                <p>Explore our Alumni section to discover graduates in industries and roles that interest
+                                    you, or connect through the Mentorship Program for career insights and advice.</p>
+                            </div>
+                        </details>
 
-                    <details class="faq-item">
-                        <summary>How can I discover the career path that is right for me?</summary>
-                        <div class="faq-item__answer">
-                            <p>Explore your interests, strengths, values, and goals. Try internships, part-time jobs,
-                                volunteering, student activities, and career events, and speak with advisors,
-                                professors, and alumni.</p>
-                        </div>
-                    </details>
+                        <details class="faq-item">
+                            <summary>How can I discover the career path that is right for me?</summary>
+                            <div class="faq-item__answer">
+                                <p>Explore your interests, strengths, values, and goals. Try internships, part-time jobs,
+                                    volunteering, student activities, and career events, and speak with advisors,
+                                    professors, and alumni.</p>
+                            </div>
+                        </details>
                 </div>
             </div>
         </section>

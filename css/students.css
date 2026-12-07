@@ -1,22 +1,279 @@
 /* ==========================================================================
-   students.css — page-specific styling for students.html
-   Depends on: mainn.css (tokens, layout, components)
-   Only uses: --color-primary, --color-primary-line, --color-border,
-              --color-white, --color-ink, --color-text-muted, --color-surface-muted
-   No primary-soft, no primary-tint, no eyebrows.
+   students.css — styles that only the students page uses
+   Depends on css/mainn.css for tokens, reset, layout primitives and shared
+   components (.section, .container, .layout-split, .content-grid,
+   .surface-card, .btn, .btn-text-link, .numbered-list, .cta-section ...).
+   Visual language follows index.css: photo-led cards, overlapping photo
+   pairs, dark photo bands with glass panels.
+
+   Contents
+   1. Shared patterns (text, eyebrow, icons, check list, photo frames)
+   2. Hero
+   3. What CMS offers (photo pair + image service cards)
+   4. Journey timeline
+   5. Internships & jobs (+ photo banner)
+   6. One-on-one support (contact card)
+   7. Resources
+   8. Mentorship
+   9. Student ambassadors
+   10. Student stories (dark photo band)
+   11. FAQ
+   12. Responsive
    ========================================================================== */
 
-/* 1. Hero (students variant)
+/* 1. Shared patterns
+   -------------------------------------------------------------------------- */
+.section-header p,
+.body-text,
+.media-card__body p,
+.faq-item__answer p {
+    color: var(--color-text-muted);
+    line-height: 1.6;
+}
+
+.section-header p {
+    font-size: 1.1rem;
+}
+
+.body-text {
+    font-size: 1.05rem;
+}
+
+.eyebrow,
+.section-header p.eyebrow,
+.label {
+    display: block;
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.eyebrow,
+.section-header p.eyebrow {
+    margin-bottom: 0.6rem;
+}
+
+.label {
+    margin-bottom: 1.1rem;
+}
+
+.fine-print {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.fine-print a {
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+.fine-print a:hover {
+    text-decoration: underline;
+}
+
+.stack-gap {
+    margin-top: 2.5rem;
+}
+
+.card-grid {
+    padding: 0;
+    list-style: none;
+}
+
+/* Icons: stroke style set once so each svg only needs paths */
+.icon svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Round icon badge that sits on the edge of a card photo */
+.icon-badge {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--color-white);
+    color: var(--color-primary);
+    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.25);
+}
+
+.icon-badge--solid {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+/* Check list */
+.check-list {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.check-list li {
+    position: relative;
+    padding-left: 1.9rem;
+    line-height: 1.5;
+}
+
+.check-list li::before {
+    content: "";
+    position: absolute;
+    top: 0.25rem;
+    left: 0;
+    width: 1rem;
+    height: 1rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23840132' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.check-list--tight {
+    margin-block: 1.25rem 1.75rem;
+}
+
+.check-list--tight li {
+    color: var(--color-text-muted);
+}
+
+/* Photo frames. The brand gradient shows if an image ever fails to load. */
+.photo {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Overlapping photo pair (same pattern as the home page "Get to Know CMS") */
+.photo-pair {
+    position: relative;
+    min-height: 480px;
+}
+
+.photo-pair__main,
+.photo-pair__accent {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lift);
+}
+
+.photo-pair__main {
+    width: 78%;
+    aspect-ratio: 4 / 5;
+    max-height: 560px;
+}
+
+.photo-pair__accent {
+    position: absolute;
+    right: 0;
+    bottom: -6%;
+    width: 50%;
+    aspect-ratio: 1 / 1;
+    border: 6px solid var(--color-white);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+}
+
+.section--muted .photo-pair__accent {
+    border-color: var(--color-surface-muted);
+}
+
+/* Image-topped card (services, resources, opportunities, journey) */
+.media-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform var(--transition-base), box-shadow var(--transition-base),
+        border-color var(--transition-base);
+}
+
+.media-card:hover,
+.media-card:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--color-primary-line);
+    box-shadow: var(--shadow-lift);
+}
+
+.media-card__media {
+    aspect-ratio: 16 / 10;
+}
+
+.media-card__media img {
+    transition: transform 0.6s ease;
+}
+
+.media-card:hover .media-card__media img {
+    transform: scale(1.05);
+}
+
+/* Soft dark fade at the bottom of the photo so overlays stay legible */
+.media-card__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, transparent 35%, transparent 65%, rgba(0, 0, 0, 0.2) 100%);
+    pointer-events: none;
+}
+
+.media-card__body {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 2.1rem 1.6rem 1.6rem;
+}
+
+/* Badge straddles the photo/body edge */
+.media-card__body>.icon-badge {
+    position: absolute;
+    top: -1.5rem;
+    left: 1.6rem;
+}
+
+.media-card__body h3 {
+    margin-bottom: 0.5rem;
+    color: var(--color-black);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.media-card__body p {
+    font-size: 0.95rem;
+}
+
+.media-card__body .btn-text-link {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 1.25rem;
+}
+
+.media-card__body .btn-text-link::after {
+    bottom: 0;
+}
+
+/* 2. Hero
    -------------------------------------------------------------------------- */
 .hero {
     position: relative;
     isolation: isolate;
-    overflow: hidden;
-    padding-block: 6rem;
-    color: var(--color-white);
-    min-height: 520px;
     display: flex;
     align-items: center;
+    min-height: max(540px, calc(90vh - var(--header-offset)));
+    padding-block: clamp(4rem, 7vw, 6rem);
+    overflow: hidden;
+    color: var(--color-white);
+    background-color: var(--color-ink);
 }
 
 .hero__media {
@@ -37,517 +294,636 @@
     inset: 0;
     z-index: -1;
     background:
-        linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.35) 100%),
-        radial-gradient(40rem 24rem at 0% 100%, rgba(132, 1, 50, 0.5), transparent 70%);
-}
-
-.hero__container {
-    display: block;
+        linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.3) 100%),
+        radial-gradient(40rem 24rem at 0% 100%, rgba(132, 1, 50, 0.55), transparent 70%);
 }
 
 .hero__title {
     max-width: 760px;
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: -0.015em;
     margin-bottom: 1.25rem;
-    color: var(--color-white);
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
 }
 
 .hero__subtitle {
     max-width: 620px;
     margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.88);
     font-size: clamp(1rem, 1.3vw, 1.15rem);
-    font-weight: 300;
     line-height: 1.6;
-    color: rgba(255, 255, 255, 0.85);
 }
 
-.hero .btn-primary {
+@keyframes hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.hero__title,
+.hero__subtitle,
+.hero__content .cluster {
+    animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero__subtitle {
+    animation-delay: 0.1s;
+}
+
+.hero__content .cluster {
+    animation-delay: 0.2s;
+}
+
+/* 3. What CMS offers
+   -------------------------------------------------------------------------- */
+.offer-intro {
+    align-items: center;
+    margin-bottom: 5rem;
+}
+
+.offer-intro__content .body-text {
+    margin-bottom: 1.75rem;
+}
+
+.offer-intro__content .check-list {
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--color-border);
+}
+
+/* 4. Journey timeline
+   -------------------------------------------------------------------------- */
+.timeline {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.timeline__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-top: 2.75rem;
+}
+
+/* connecting rail */
+.timeline__item::before {
+    content: "";
+    position: absolute;
+    top: 0.7rem;
+    left: 0;
+    right: -1.5rem;
+    height: 2px;
+    background: var(--color-primary-line);
+    transform: translateY(-1px);
+}
+
+.timeline__item:last-child::before {
+    right: 0;
+}
+
+/* dot */
+.timeline__item::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 6px var(--color-primary-line);
+    transition: transform var(--transition-base);
+}
+
+.timeline__item:hover::after {
+    transform: scale(1.15);
+}
+
+.timeline__item .media-card {
+    flex: 1;
+}
+
+.timeline__item .media-card__media {
+    aspect-ratio: 16 / 9;
+}
+
+.timeline__item .media-card__body {
+    padding: 1.4rem 1.4rem 1.5rem;
+}
+
+.timeline__item .media-card__body h3 {
+    font-size: 1.3rem;
+}
+
+/* stage tag sits on the photo */
+.timeline__tag {
+    position: absolute;
+    left: 1rem;
+    bottom: 0.9rem;
+    z-index: 1;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    color: var(--color-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* 5. Internships & jobs
+   -------------------------------------------------------------------------- */
+.opportunity-card .media-card__media {
+    aspect-ratio: 21 / 9;
+}
+
+.opportunity-card .media-card__body {
+    padding: 2rem;
+}
+
+.opportunity-card .media-card__body h3 {
+    font-size: 1.4rem;
+}
+
+.opportunity-card .btn {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.opportunity-card__title-overlay {
+    position: absolute;
+    left: 2rem;
+    bottom: 1.25rem;
+    z-index: 1;
+    color: var(--color-white);
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.opportunity-card .media-card__media::after {
+    background: linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, 0.65) 100%);
+}
+
+/* Photo-backed banner */
+.photo-banner {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    margin-top: 1.5rem;
+    padding: 2.5rem 2.5rem;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    color: var(--color-white);
     background: var(--color-primary);
 }
 
-.hero .btn-primary:hover {
-    background: var(--color-primary-dark);
+.photo-banner__media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
 }
 
-/* 2. Section header helpers
-   -------------------------------------------------------------------------- */
-.section-header--center {
-    max-width: 780px;
-    margin-inline: auto;
-    text-align: center;
+.photo-banner__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-.section-header__lead {
-    font-size: 1.15rem;
-    font-weight: 500;
-    color: var(--color-ink);
-    margin-bottom: 0.5rem;
-}
-
-/* 3. "What CMS offers" — intro block
-   -------------------------------------------------------------------------- */
-.offer-intro {
-    margin-bottom: 3rem;
-    padding-block: 2rem;
-    border-block: 1px solid var(--color-border);
-}
-
-.offer-intro__text p {
-    font-size: 1.05rem;
-    line-height: 1.6;
-    color: var(--color-text-muted);
-}
-
-/* Check list — same visual language as index (simple check, no tint bg) */
-.check-list {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: 0.7rem;
-}
-
-.check-list li {
-    position: relative;
-    padding-left: 1.9rem;
-    font-size: 1rem;
-    line-height: 1.5;
-    color: var(--color-ink);
-}
-
-.check-list li::before {
+.photo-banner::after {
     content: "";
     position: absolute;
-    left: 0;
-    top: 0.2rem;
-    width: 1rem;
-    height: 1rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23840132' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(132, 1, 50, 0.96) 0%, rgba(132, 1, 50, 0.85) 50%, rgba(95, 1, 38, 0.55) 100%);
 }
 
-.check-list--tight {
-    gap: 0.5rem;
-    margin-block: 1.25rem;
+.photo-banner h3 {
+    margin-bottom: 0.35rem;
+    font-size: 1.5rem;
+    font-weight: 700;
 }
 
-.check-list--tight li {
-    font-size: 0.95rem;
-    color: var(--color-text-muted);
+.photo-banner p {
+    color: rgba(255, 255, 255, 0.88);
 }
 
-/* 4. Service cards (numbered) — icon style matches index (plain primary color)
+.btn-light {
+    background: var(--color-white);
+    color: var(--color-primary);
+}
+
+.btn-light:hover {
+    background: var(--color-surface-muted);
+}
+
+/* 6. One-on-one support
    -------------------------------------------------------------------------- */
-.service-cards-grid {
-    list-style: none;
-    padding: 0;
+.advisor-layout {
+    align-items: center;
 }
 
-.service-card--numbered {
+.pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.5rem 0 2rem;
+    padding: 0;
+    list-style: none;
+}
+
+.pill {
+    padding: 0.45rem 0.95rem;
+    border: 1px solid var(--color-primary-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.contact-card {
     position: relative;
-    padding: 2rem 1.75rem 1.75rem;
+    overflow: hidden;
+    padding: 2rem;
+    border-top: 4px solid var(--color-primary);
+    box-shadow: var(--shadow-lift);
+}
+
+.contact-card h3 {
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-black);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.contact-card dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+    margin: 0;
+}
+
+.contact-card dl>div:first-child {
+    grid-column: 1 / -1;
+}
+
+.contact-card dt {
+    margin-bottom: 0.15rem;
+    color: var(--color-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.contact-card dd {
+    margin: 0;
+}
+
+.contact-card dd a {
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+.contact-card dd a:hover {
+    text-decoration: underline;
+}
+
+/* 7. Resources (image cards; link wraps the whole card)
+   -------------------------------------------------------------------------- */
+.resource-card .media-card__media {
+    aspect-ratio: 16 / 10;
+}
+
+/* 8. Mentorship
+   -------------------------------------------------------------------------- */
+.mentor-layout {
+    align-items: center;
+}
+
+.mentor-content .numbered-list {
+    --numeral-col: 4.5rem;
+    margin-block: 1.75rem 1.5rem;
+}
+
+.mentor-content .numbered-list>li {
+    padding-block: 1.25rem;
+}
+
+.mentor-content .numbered-list>li::before {
+    font-size: 1.85rem;
+}
+
+.mentor-content .numbered-list>li:hover {
+    background: var(--color-white);
+}
+
+.mentor-content .numbered-list h3 {
+    font-size: 1.15rem;
+}
+
+.mentor-content .fine-print {
+    margin-bottom: 1.5rem;
+}
+
+/* 9. Student ambassadors
+   -------------------------------------------------------------------------- */
+.ambassador-intro {
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.ambassador-intro .section-header {
+    margin-bottom: 0;
+}
+
+.ambassador-intro__photo {
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lift);
+}
+
+/* Icon card (services, ambassadors) — shared by students and alumni pages */
+.info-card {
+    position: relative;
+    padding: 2rem;
     overflow: hidden;
     transition: transform var(--transition-base), box-shadow var(--transition-base),
         border-color var(--transition-base);
 }
 
-.service-card--numbered:hover {
+.info-card:hover {
     transform: translateY(-4px);
     border-color: var(--color-primary-line);
     box-shadow: var(--shadow-lift);
 }
 
-.service-card__number {
+.info-card .icon-badge {
+    margin-bottom: 1.25rem;
+}
+
+.info-card h3 {
+    margin-bottom: 0.5rem;
+    color: var(--color-black);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.info-card p {
+    color: var(--color-text-muted);
+    line-height: 1.6;
+}
+
+.info-card__number {
     position: absolute;
-    top: 1.1rem;
-    right: 1.25rem;
+    top: 1.25rem;
+    right: 1.5rem;
+    color: var(--color-border);
     font-family: var(--font-display);
     font-size: 2.25rem;
     font-weight: 900;
     line-height: 1;
-    color: var(--color-border);
+    transition: color var(--transition-base);
 }
 
-.service-card__icon {
-    display: inline-flex;
-    margin-bottom: 1.1rem;
-    color: var(--color-primary);
+.info-card:hover .info-card__number {
+    color: var(--color-primary-line);
 }
 
-.service-card__icon svg {
-    width: 1.6rem;
-    height: 1.6rem;
-}
-
-.service-card__title {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--color-ink);
-    margin-bottom: 0.5rem;
-}
-
-.service-card__desc {
-    font-size: 0.95rem;
-    line-height: 1.55;
-    color: var(--color-text-muted);
-}
-
-/* 5. Journey (reuses .numbered-list from mainn.css)
-   -------------------------------------------------------------------------- */
-.stages-intro__desc {
-    font-size: 1rem;
-    line-height: 1.65;
-    color: var(--color-text-muted);
-}
-
-.journey-list h3 {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--color-ink);
-    margin-bottom: 0.25rem;
-}
-
-.journey-list p {
-    font-size: 0.95rem;
-    line-height: 1.55;
-    color: var(--color-text-muted);
-}
-
-/* 6. Opportunity cards
-   -------------------------------------------------------------------------- */
-.opportunity-card {
-    padding: 2rem;
-    transition: border-color var(--transition-base), box-shadow var(--transition-base);
-}
-
-.opportunity-card:hover {
-    border-color: var(--color-primary-line);
-    box-shadow: var(--shadow-lift);
-}
-
-.opportunity-card__title {
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--color-ink);
-    margin-bottom: 0.75rem;
-}
-
-.opportunity-card__desc {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--color-text-muted);
-}
-
-/* 7. Advisor section
-   -------------------------------------------------------------------------- */
-.advisor-layout {
-    align-items: stretch;
-}
-
-.advisor-intro__lead {
-    font-size: 1.15rem;
-    font-weight: 500;
-    color: var(--color-ink);
-    margin-bottom: 0.75rem;
-}
-
-.advisor-intro__desc {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--color-text-muted);
-    margin-bottom: 1.75rem;
-}
-
-/* Pills */
-.pill-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    list-style: none;
-    padding: 0;
-    margin-bottom: 2rem;
-}
-
-.pill {
-    display: inline-block;
-    padding: 0.45rem 0.95rem;
-    border-radius: var(--radius-pill);
-    font-size: 0.85rem;
-    font-weight: 500;
-    background: var(--color-white);
+/* Join block: photo column + steps */
+.join {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    margin-top: 3rem;
+    overflow: hidden;
     border: 1px solid var(--color-border);
-    color: var(--color-ink);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-muted);
 }
 
-/* Contact card */
-.contact-card {
-    padding: 2rem;
-    align-self: start;
+.join__photo {
+    min-height: 100%;
 }
 
-.contact-card__title {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--color-ink);
-    margin-bottom: 1.25rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--color-border);
+.join__photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(132, 1, 50, 0.45) 100%);
 }
 
-.contact-card__list {
-    display: grid;
-    gap: 1rem;
-    margin: 0;
-}
-
-.contact-card__row dt {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-primary);
-    margin-bottom: 0.15rem;
-}
-
-.contact-card__row dd {
-    margin: 0;
-    font-size: 0.98rem;
-    color: var(--color-ink);
-}
-
-.contact-card__row dd a {
-    color: var(--color-primary);
-    font-weight: 500;
-}
-
-.contact-card__row dd a:hover {
-    text-decoration: underline;
-}
-
-/* 8. Resource cards — icons match index (plain primary, no tinted box)
-   -------------------------------------------------------------------------- */
-.resources-grid {
-    list-style: none;
-    padding: 0;
-}
-
-.resource-card {
+.join__content {
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-    padding: 1.75rem 1.5rem;
-    transition: transform var(--transition-base), box-shadow var(--transition-base),
-        border-color var(--transition-base);
-}
-
-.resource-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--color-primary-line);
-    box-shadow: var(--shadow-lift);
-}
-
-.resource-card__icon {
-    display: inline-flex;
-    color: var(--color-primary);
-    margin-bottom: 0.4rem;
-}
-
-.resource-card__icon svg {
-    width: 1.6rem;
-    height: 1.6rem;
-}
-
-.resource-card__title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--color-ink);
-}
-
-.resource-card__desc {
-    font-size: 0.92rem;
-    line-height: 1.55;
-    color: var(--color-text-muted);
-    flex-grow: 1;
-}
-
-/* 9. Mentorship — clean two-column cards
-   -------------------------------------------------------------------------- */
-.mentorship-grid {
-    align-items: start;
-}
-
-.mentorship-card {
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-}
-
-.mentorship-card__title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--color-ink);
-    margin-bottom: 0.75rem;
-}
-
-.mentorship-card__desc {
-    font-size: 0.98rem;
-    line-height: 1.6;
-    color: var(--color-text-muted);
-    margin-bottom: 1.25rem;
-}
-
-.mentorship-steps {
-    margin-bottom: 1rem;
-    border-top: 1px solid var(--color-border);
-}
-
-.mentorship-steps>li {
-    padding: 1.15rem 0;
-}
-
-.mentorship-steps h3 {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--color-ink);
-    margin-bottom: 0.2rem;
-}
-
-.mentorship-steps p {
-    font-size: 0.92rem;
-    line-height: 1.5;
-    color: var(--color-text-muted);
-}
-
-.mentorship-list {
-    margin-bottom: 1.25rem;
-}
-
-.mentorship-list strong {
-    color: var(--color-ink);
-}
-
-.mentorship-card__subtitle {
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-primary);
-    margin-bottom: 0.75rem;
-}
-
-.simple-steps {
-    margin: 0 0 1.25rem;
-    padding-left: 1.25rem;
-    display: grid;
-    gap: 0.6rem;
-}
-
-.simple-steps li {
-    font-size: 0.92rem;
-    line-height: 1.5;
-    color: var(--color-text-muted);
-}
-
-.simple-steps li::marker {
-    color: var(--color-primary);
-    font-weight: 700;
-}
-
-.fine-print {
-    font-size: 0.82rem;
-    line-height: 1.5;
-    color: var(--color-text-muted);
-    margin-bottom: 1.25rem;
-}
-
-.fine-print a {
-    color: var(--color-primary);
-    font-weight: 500;
-}
-
-.fine-print a:hover {
-    text-decoration: underline;
-}
-
-/* 10. Story cards
-   -------------------------------------------------------------------------- */
-.story-card {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 2rem;
-    margin: 0;
-}
-
-.story-card__quote p {
-    font-size: 1.02rem;
-    line-height: 1.65;
-    color: var(--color-ink);
-    font-style: italic;
-}
-
-.story-card__quote p::before {
-    content: "\201C";
-    color: var(--color-primary);
-    font-size: 1.6rem;
-    font-weight: 700;
-    line-height: 0;
-    margin-right: 0.1rem;
-    vertical-align: -0.25rem;
-}
-
-.story-card__author {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--color-border);
-}
-
-.story-card__avatar {
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
+    padding: 2.25rem;
+}
+
+.join__steps {
+    display: grid;
+    gap: 1.25rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.join__steps li {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: start;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+    counter-increment: step;
+}
+
+.join__steps li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
     border-radius: 50%;
     background: var(--color-primary);
     color: var(--color-white);
+    font-size: 0.95rem;
     font-weight: 700;
-    font-size: 0.9rem;
-    letter-spacing: 0.02em;
 }
 
-.story-card__name {
-    font-size: 0.98rem;
-    font-weight: 700;
-    color: var(--color-ink);
+.join__steps strong {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--color-black);
+    font-size: 1.05rem;
 }
 
-.story-card__role {
-    font-size: 0.85rem;
-    color: var(--color-text-muted);
+.join__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
 }
 
-/* 11. FAQ accordion
+.join__foot .fine-print {
+    max-width: 420px;
+}
+
+/* 10. Student stories — dark photo band with glass quote cards
    -------------------------------------------------------------------------- */
+.stories-band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: var(--color-white);
+    background-color: var(--color-ink);
+}
+
+.stories-band__media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
+
+.stories-band__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.stories-band::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(50rem 26rem at 100% 0%, rgba(132, 1, 50, 0.6), transparent 70%),
+        rgba(10, 10, 14, 0.78);
+}
+
+.stories-band h2 {
+    color: var(--color-white);
+}
+
+.stories-band .section-header p {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.story {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 3.25rem 2rem 2rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.07);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.story::before {
+    content: "\201C";
+    position: absolute;
+    top: -1rem;
+    left: 1.5rem;
+    color: var(--color-white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 7rem;
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+.story__quote p {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.05rem;
+    line-height: 1.65;
+}
+
+.story__author {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.story__avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.story__name {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.story__role {
+    display: block;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.88rem;
+}
+
+/* 11. FAQ — sticky photo column + accordion
+   -------------------------------------------------------------------------- */
+.faq-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.faq-aside {
+    position: sticky;
+    top: calc(var(--header-offset) + 2.5rem);
+}
+
+.faq-aside__photo {
+    aspect-ratio: 4 / 3;
+    margin-top: 1.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lift);
+}
+
 .faq-list {
-    max-width: 900px;
-    margin-inline: auto;
     display: grid;
     gap: 0.75rem;
 }
 
 .faq-item {
-    background: var(--color-white);
+    overflow: hidden;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    overflow: hidden;
+    background: var(--color-white);
     transition: border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
@@ -556,85 +932,180 @@
     box-shadow: var(--shadow-lift);
 }
 
-.faq-item__question {
+.faq-item summary {
     position: relative;
-    padding: 1.15rem 3.25rem 1.15rem 1.35rem;
-    font-size: 1rem;
+    padding: 1.15rem 3.25rem 1.15rem 1.5rem;
     font-weight: 600;
-    color: var(--color-ink);
-    cursor: pointer;
     list-style: none;
+    cursor: pointer;
 }
 
-.faq-item__question::-webkit-details-marker {
+.faq-item summary::-webkit-details-marker {
     display: none;
 }
 
-.faq-item__question::after {
+.faq-item summary::after {
     content: "+";
     position: absolute;
     top: 50%;
     right: 1.25rem;
     transform: translateY(-50%);
-    font-size: 1.5rem;
-    font-weight: 400;
-    line-height: 1;
     color: var(--color-primary);
-    transition: transform var(--transition-base);
+    font-size: 1.5rem;
+    line-height: 1;
 }
 
-.faq-item[open] .faq-item__question::after {
+.faq-item[open] summary::after {
     content: "\2212";
 }
 
-.faq-item__question:hover {
+.faq-item summary:hover {
     color: var(--color-primary);
 }
 
 .faq-item__answer {
-    padding: 0 1.35rem 1.35rem;
-}
-
-.faq-item__answer p {
-    font-size: 0.95rem;
-    line-height: 1.65;
-    color: var(--color-text-muted);
+    padding: 0 1.5rem 1.35rem;
 }
 
 /* 12. Responsive
+   Breakpoints match mainn.css (1024 / 640), plus 760 for mid-size layouts.
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
-    .mentorship-grid {
-        gap: 2rem;
+    .photo-pair {
+        display: flex;
+        gap: 1rem;
+        min-height: auto;
+        max-width: 34rem;
+    }
+
+    .photo-pair__main {
+        width: 60%;
+        max-height: 400px;
+    }
+
+    .photo-pair__accent {
+        position: static;
+        width: 40%;
+        border: 0;
+    }
+
+    .offer-intro {
+        margin-bottom: 3.5rem;
+    }
+
+    .timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 2rem;
+    }
+
+    .timeline__item:nth-child(2n)::before {
+        right: 0;
+    }
+
+    .faq-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .faq-aside {
+        position: static;
+    }
+
+    .faq-aside__photo {
+        aspect-ratio: 21 / 9;
+    }
+}
+
+@media (max-width: 760px) {
+    .join {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .join__photo {
+        aspect-ratio: 16 / 9;
     }
 }
 
 @media (max-width: 640px) {
     .hero {
-        padding-block: 4rem;
         min-height: auto;
+        padding-block: 4rem;
     }
 
-    .service-card--numbered {
+    .photo-pair {
+        flex-direction: column;
+    }
+
+    .photo-pair__main,
+    .photo-pair__accent {
+        width: 100%;
+        max-height: 320px;
+    }
+
+    .photo-pair__accent {
+        display: none;
+    }
+
+    .timeline {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+
+    .timeline__item {
+        padding: 0 0 0 2.5rem;
+    }
+
+    .timeline__item:nth-child(n)::before {
+        top: 1.4rem;
+        bottom: -1.25rem;
+        left: 0.7rem;
+        right: auto;
+        width: 2px;
+        height: auto;
+        transform: translateX(-1px);
+    }
+
+    .timeline__item:last-child::before {
+        display: none;
+    }
+
+    .timeline__item::after {
+        top: 0.3rem;
+    }
+
+    .media-card__body,
+    .opportunity-card .media-card__body,
+    .info-card,
+    .join__content {
+        padding-inline: 1.35rem;
+    }
+
+    .media-card__body>.icon-badge {
+        left: 1.35rem;
+    }
+
+    .opportunity-card__title-overlay {
+        left: 1.35rem;
+        font-size: 1.35rem;
+    }
+
+    .media-card__media,
+    .opportunity-card .media-card__media {
+        aspect-ratio: 16 / 9;
+    }
+
+    .photo-banner {
+        padding: 1.75rem 1.35rem;
+    }
+
+    .contact-card {
         padding: 1.5rem 1.35rem;
     }
 
-    .service-card__number {
-        font-size: 1.85rem;
-        top: 0.85rem;
-        right: 1rem;
+    .story {
+        padding: 3rem 1.4rem 1.6rem;
     }
 
-    .opportunity-card,
-    .contact-card,
-    .mentorship-card,
-    .story-card,
-    .resource-card {
-        padding: 1.5rem 1.35rem;
-    }
-
-    .faq-item__question {
-        font-size: 0.95rem;
+    .faq-item summary {
         padding: 1rem 2.75rem 1rem 1.1rem;
     }
 
